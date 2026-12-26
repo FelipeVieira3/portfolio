@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felipe Vieira • Consultoria Operacional &amp; Gestão de Produtos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0D1011;
+      color: #F4F4F5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .mint-glow {
+      box-shadow: 0 0 26px rgba(152, 232, 193, 0.22);
+    }
+    .mint-glow:hover {
+      box-shadow: 0 0 36px rgba(152, 232, 193, 0.36);
+    }
+    .justify-prose {
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUpMobile {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    @keyframes slideUpDesktop {
+      from { opacity: 0; transform: translateY(32px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-slide-up {
+      animation: slideUpMobile 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (min-width: 768px) {
+      .animate-slide-up {
+        animation: slideUpDesktop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0D1011] text-zinc-100 selection:bg-[#98E8C1]/30 selection:text-[#98E8C1] overflow-x-hidden">
+
+  <!-- BARRA DE NAVEGAÇÃO FIXA -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0D1011]/90 backdrop-blur-lg border-b border-white/[0.07]">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between">
+      <!-- Identidade Visual -->
+      <a href="#sobre" data-scroll="sobre" class="flex items-center gap-2.5 z-50 active:opacity-75 transition-opacity">
+        <span id="brand-icon" class="text-[#98E8C1]"></span>
+        <span class="font-black text-xl md:text-2xl tracking-tight text-white">
+          Felipe<span class="text-[#98E8C1] font-medium">Vieira.</span>
+        </span>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#sobre" data-scroll="sobre" id="nav-about" class="text-sm font-medium text-zinc-300 hover:text-[#98E8C1] transition-colors">Sobre</a>
+        <a href="#solucoes" data-scroll="solucoes" id="nav-solutions" class="text-sm font-medium text-zinc-300 hover:text-[#98E8C1] transition-colors">Soluções</a>
+        <a href="#depoimentos" data-scroll="depoimentos" id="nav-testimonials" class="text-sm font-medium text-zinc-300 hover:text-[#98E8C1] transition-colors">Depoimentos</a>
+        <a href="#contato" data-scroll="contato" id="nav-contact" class="text-sm font-medium text-zinc-300 hover:text-[#98E8C1] transition-colors">Contato</a>
+
+        <button
+          type="button"
+          id="lang-toggle-desktop"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#15191A] border border-white/10 hover:border-[#98E8C1]/50 text-xs font-bold text-zinc-200 transition-colors cursor-pointer"
+          aria-label="Alternar idioma"
+        >
+          <span id="globe-icon-desktop" class="text-[#98E8C1]"></span>
+          <span id="lang-label-desktop">PT • EN</span>
+        </button>
+      </nav>
+
+      <!-- Controles Mobile -->
+      <div class="flex items-center gap-2 md:hidden z-50">
+        <button
+          type="button"
+          id="lang-toggle-mobile"
+          class="px-3 py-2 rounded-xl bg-[#15191A] border border-white/10 text-xs font-bold text-[#98E8C1]"
+        >
+          PT / EN
+        </button>
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="p-2.5 rounded-xl bg-[#15191A] border border-white/10 text-zinc-200"
+          aria-label="Abrir menu"
+        >
+          <span id="mobile-menu-icon"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Mobile -->
+    <div id="mobile-drawer" class="hidden md:hidden fixed inset-x-0 top-16 bg-[#0D1011]/98 backdrop-blur-xl border-b border-white/10 px-6 py-8 space-y-5 shadow-2xl">
+      <a href="#sobre" data-scroll="sobre" id="mobile-nav-about" class="block text-lg font-bold text-white py-2 border-b border-white/[0.06]">Sobre</a>
+      <a href="#solucoes" data-scroll="solucoes" id="mobile-nav-solutions" class="block text-lg font-bold text-white py-2 border-b border-white/[0.06]">Soluções</a>
+      <a href="#depoimentos" data-scroll="depoimentos" id="mobile-nav-testimonials" class="block text-lg font-bold text-white py-2 border-b border-white/[0.06]">Depoimentos</a>
+      <a href="#contato" data-scroll="contato" id="mobile-nav-contact" class="block text-lg font-bold text-[#98E8C1] py-2">Contato</a>
+    </div>
+  </header>
+
+  <!-- SEÇÃO HERO / SOBRE -->
+  <section id="sobre" class="pt-28 pb-16 md:pt-40 md:pb-28 px-5 md:px-8 relative overflow-hidden">
+    <!-- Luz ambiente sutil -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[340px] bg-[#98E8C1]/[0.06] blur-[120px] rounded-full"></div>
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+      <!-- Coluna Editorial -->
+      <div class="lg:col-span-8">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#15191A] border border-[#98E8C1]/25 text-[#98E8C1] text-xs font-bold tracking-wide mb-6">
+          <span class="w-2 h-2 rounded-full bg-[#98E8C1]"></span>
+          <span id="hero-badge">Consultoria Operacional &amp; Gestão de Produtos</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.12] mb-6">
+          <span id="hero-title-1">Transformando gargalos operacionais em </span>
+          <span id="hero-title-2" class="font-editorial italic font-semibold text-[#98E8C1]">Produtos Digitais.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg md:text-xl text-zinc-300 font-light leading-relaxed mb-8 max-w-3xl justify-prose">
+          <span id="hero-sub-1">Atuo na interseção entre operação de negócios e tecnologia. Como consultor e </span>
+          <strong id="hero-sub-highlight" class="font-semibold text-white">Product Builder</strong><span id="hero-sub-2">, desenho e implanto ecossistemas web que eliminam retrabalho, dão previsibilidade às entregas e preparam sua operação para escalar com segurança.</span>
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <a
+            href="#solucoes"
+            data-scroll="solucoes"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-[#98E8C1] text-[#0B1410] font-bold text-sm md:text-base active:bg-[#82dcb0] md:hover:bg-[#aef2d0] transition-all mint-glow"
+          >
+            <span id="hero-btn-view">Explorar soluções</span>
+            <span id="hero-arrow-icon"></span>
+          </a>
+          <a
+            href="#contato"
+            data-scroll="contato"
+            class="inline-flex items-center justify-center px-7 py-4 rounded-2xl bg-[#15191A] border border-white/15 text-white font-bold text-sm md:text-base hover:border-[#98E8C1]/45 hover:bg-[#1A2022] transition-all"
+          >
+            <span id="hero-btn-talk">Iniciar conversa</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card Executivo / Perfil -->
+      <div class="lg:col-span-4">
+        <div class="bg-[#15191A] border border-white/[0.08] rounded-[2rem] p-6 md:p-7 shadow-2xl relative">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-2xl bg-[#0D1011] border border-[#98E8C1]/45 ring-2 ring-[#98E8C1]/15 shadow-lg flex items-center justify-center overflow-hidden shrink-0">
+              <img
+                src="./eu.jpg"
+                alt="Felipe Vieira"
+                class="w-full h-full object-cover object-center"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none;" class="w-full h-full items-center justify-center font-black text-xl tracking-tight text-[#98E8C1]">
+                FV
+              </div>
+            </div>
+            <div>
+              <div class="text-lg font-bold text-white leading-tight">Felipe Vieira</div>
+              <div id="profile-role" class="text-xs font-medium text-[#98E8C1] mt-0.5">Product Builder &amp; Ops Consultant</div>
+              <div class="flex items-center gap-1.5 text-xs text-zinc-400 mt-1">
+                <span id="pin-icon" class="text-zinc-500"></span>
+                <span id="hero-location">Ribeirão Preto, SP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <div class="min-w-0 bg-[#0D1011] border border-white/[0.07] rounded-2xl p-3.5 flex flex-col justify-between">
+              <div class="text-2xl font-black text-[#98E8C1] leading-8">6</div>
+              <div id="stat-1-label" class="text-[11px] font-medium text-zinc-400 mt-1">Produtos em Produção</div>
+            </div>
+            <div class="min-w-0 bg-[#0D1011] border border-white/[0.07] rounded-2xl p-3.5 flex flex-col justify-between">
+              <div class="text-[15px] sm:text-base xl:text-lg font-black text-white whitespace-nowrap tracking-tight leading-8">End-to-End</div>
+              <div id="stat-2-label" class="text-[11px] font-medium text-zinc-400 mt-1">Discovery ao Deploy</div>
+            </div>
+          </div>
+
+          <div class="bg-[#0D1011] border border-white/[0.07] rounded-2xl p-3.5 text-xs text-zinc-400 leading-relaxed">
+            <span class="text-[#98E8C1] font-bold">FVOps • Vieira Gestão:</span>
+            <span id="profile-focus">Arquitetura de processos, métricas ágeis, automação e sistemas sob medida.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE SOLUÇÕES / ESTUDOS DE CASO -->
+  <section id="solucoes" class="py-16 md:py-24 px-5 md:px-8 bg-[#101415] border-t border-white/[0.06] rounded-t-[2.5rem] md:rounded-t-[3.5rem] relative z-10">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-3xl mb-12 md:mb-16">
+        <p id="projects-eyebrow" class="text-xs font-bold uppercase tracking-[0.18em] text-[#98E8C1] mb-3">
+          Portfólio Executivo
+        </p>
+        <h2 id="projects-title" class="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">
+          Soluções Construídas na Prática
+        </h2>
+        <p id="projects-subtitle" class="text-zinc-400 text-base md:text-lg font-light leading-relaxed justify-prose">
+          Cada produto nasceu de uma dor real da operação. Explore os estudos de caso abaixo para conhecer o diagnóstico, a arquitetura da solução e o impacto gerado no negócio.
+        </p>
+      </div>
+
+      <!-- Grade de Cards (Injetada via JS) -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"></div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE PROVA SOCIAL / DEPOIMENTO -->
+  <section id="depoimentos" class="py-16 md:py-24 px-5 md:px-8 bg-[#0D1011] border-t border-white/[0.06] relative">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10 md:mb-12">
+        <p id="testimonial-eyebrow" class="text-xs font-bold uppercase tracking-[0.18em] text-[#98E8C1] mb-3">
+          Prova Social • Voz do Cliente
+        </p>
+        <h2 id="testimonial-title" class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Quem viveu a transformação na prática
+        </h2>
+      </div>
+
+      <figure class="relative bg-[#141819] border border-[#98E8C1]/20 rounded-[2rem] p-6 sm:p-10 md:p-12 shadow-2xl overflow-hidden">
+        <!-- Aspas decorativas sutis -->
+        <div aria-hidden="true" class="pointer-events-none select-none absolute -top-2 right-6 sm:right-10 font-editorial text-[7rem] sm:text-[9rem] leading-none text-[#98E8C1]/[0.08]">
+          &ldquo;
+        </div>
+
+        <blockquote id="testimonial-text" class="relative z-10 text-zinc-200 text-base sm:text-lg md:text-xl font-light leading-relaxed justify-prose mb-8">
+          &ldquo;Escolhi o Felipe primeiramente pela empatia e segundamente por ele me ouvir, o que é bem diferente de escutar. Tudo que eu falava ele anotava e já fazia buscas na internet para suas respostas e mais, principalmente para as próximas perguntas que viriam em seguida rsrs. Ele foi muito perspicaz em perceber que não quero ser uma 'blogueira', mas também não posso ser invisível na internet. Tenho 50 anos e já vivi muitas coisas, tenho uma carreira consolidada mas ainda encontro muitas dificuldades em me atualizar com tantas ferramentas da internet. Então encontrei ele, que me ouviu de verdade, alma e coração, e conseguiu me ajudar a 'aparecer', mas também a como ME FAZER SER VISTA! Parabéns pelo excelente trabalho, Felipe. Obrigada por tanto. Que mais e mais pessoas tenham a oportunidade que eu tive de encontrá-lo.&rdquo;
+        </blockquote>
+
+        <figcaption class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-6 border-t border-white/[0.08]">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0D1011] border border-[#98E8C1]/40 ring-2 ring-[#98E8C1]/10 overflow-hidden shrink-0 flex items-center justify-center">
+              <img
+                src="./helen-rubia.jpg"
+                alt="Helen Rubia"
+                class="w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none;" class="w-full h-full items-center justify-center font-black text-lg text-[#98E8C1]">
+                HR
+              </div>
+            </div>
+            <div>
+              <div class="text-base sm:text-lg font-bold text-white leading-tight">Helen Rubia</div>
+              <div id="testimonial-role" class="text-xs sm:text-sm font-medium text-[#98E8C1] mt-0.5">
+                Psicóloga Clínica • +20 anos de atuação
+              </div>
+              <div id="testimonial-context" class="text-xs text-zinc-400 mt-0.5">
+                Projeto: Estúdio Editorial &amp; Playbook de IA
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-open-project="0"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0D1011] border border-[#98E8C1]/30 hover:border-[#98E8C1] text-xs font-bold text-[#98E8C1] transition-colors cursor-pointer self-start sm:self-auto"
+          >
+            <span id="testimonial-case-btn">Ver estudo de caso</span>
+            <span id="testimonial-arrow-icon"></span>
+          </button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- RODAPÉ / CONTATO -->
+  <footer id="contato" class="bg-[#0A0D0E] border-t border-white/[0.07] py-16 md:py-24 px-5 md:px-8 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight mb-4 md:mb-6">
+        <span id="footer-title-1">Pronto para destravar sua </span>
+        <span id="footer-title-2" class="font-editorial text-[#98E8C1] italic font-semibold">Operação?</span>
+      </h2>
+      <p id="footer-subtitle" class="text-zinc-400 mb-10 text-base md:text-lg font-light leading-relaxed justify-prose md:text-center">
+        Disponível para desafios em Product Management, liderança técnica e estruturação de processos orientados a dados.
+      </p>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-4 w-full">
+        <a
+          href="mailto:felipevieira1605@gmail.com"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-[#98E8C1] text-[#0B1410] font-bold active:bg-[#82dcb0] md:hover:bg-[#aef2d0] transition-all mint-glow"
+        >
+          <span id="mail-icon"></span>
+          <span>felipevieira1605@gmail.com</span>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/itsfelips/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl border border-white/15 bg-[#15191A] text-white font-bold active:bg-[#1C2224] md:hover:bg-[#1C2224] md:hover:border-[#98E8C1]/40 transition-colors"
+        >
+          <span id="linkedin-icon" class="text-[#98E8C1]"></span>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+
+      <p class="mt-14 text-xs md:text-sm text-zinc-500 font-medium">
+        © <span id="current-year"></span> <span id="footer-copy">Felipe Vieira. Desenvolvido com Visão Estratégica &amp; Product Management.</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL INTERATIVO DE ESTUDO DE CASO -->
+  <div id="case-modal" class="hidden fixed inset-0 z-[100] flex-col justify-end md:justify-center p-0 md:p-6 bg-black/80 backdrop-blur-md animate-fade-in">
+    <div data-close-modal="true" class="absolute inset-0 cursor-pointer"></div>
+
+    <div id="case-modal-dialog" class="relative bg-[#141819] border border-white/10 w-full md:max-w-4xl h-[90vh] md:h-auto md:max-h-[90vh] overflow-y-auto rounded-t-[2rem] md:rounded-[2rem] shadow-2xl flex flex-col animate-slide-up z-10 mx-auto">
+      <!-- Cabeçalho Fixo -->
+      <div class="sticky top-0 p-5 md:p-8 flex items-start justify-between border-b border-white/[0.08] z-20 bg-[#141819]/95 backdrop-blur-md">
+        <div id="modal-header-info" class="pr-4"></div>
+        <button
+          type="button"
+          data-close-modal="true"
+          class="p-3 bg-white/[0.06] active:bg-white/15 md:hover:bg-white/10 text-zinc-400 hover:text-white rounded-full transition-colors shrink-0 cursor-pointer"
+          aria-label="Fechar"
+        >
+          <span id="modal-close-icon"></span>
+        </button>
+      </div>
+
+      <!-- Conteúdo do Estudo de Caso -->
+      <div id="modal-body" class="p-5 md:p-10 space-y-9 md:space-y-11 text-zinc-300 leading-relaxed font-normal text-base md:text-lg"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function escapeHtml(value) {
+        if (value === null || value === undefined) return '';
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Ícones SVG técnicos e semânticos (sem ícones genéricos de IA)
+      const ICONS = {
+        layers: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+        penTool: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>`,
+        barChart: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>`,
+        layout: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>`,
+        graduationCap: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+        briefcase: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
+        arrowLeftRight: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+        arrowRight: (cls = 'w-4 h-4') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
+        target: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+        trendingUp: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`,
+        checkCircle: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
+        clipboardList: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>`,
+        compass: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+        image: (cls = 'w-4 h-4') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+        calendar: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+        messageSquare: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+        copy: (cls = 'w-3 h-3') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+        check: (cls = 'w-3 h-3') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+        store: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>`,
+        clipboardCheck: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>`,
+        refreshCw: (cls = 'w-3 h-3') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
+        bookOpen: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+        award: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>`,
+        search: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+        play: (cls = 'w-3 h-3') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
+        rocket: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>`,
+        fileText: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+        utensils: (cls = 'w-3 h-3') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`,
+        shoppingCart: (cls = 'w-3 h-3') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
+        history: (cls = 'w-3 h-3') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>`,
+        fileSpreadsheet: (cls = 'w-3 h-3') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M8 17h2"/><path d="M14 13h2"/><path d="M14 17h2"/></svg>`,
+        mail: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+        user: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+        x: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+        menu: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
+        globe: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+        mapPin: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`
+      };
+
+      const UI = {
+        pt: {
+          htmlLang: 'pt-BR',
+          pageTitle: 'Felipe Vieira • Consultoria Operacional & Gestão de Produtos',
+          nav: { about: 'Sobre', solutions: 'Soluções', testimonials: 'Depoimentos', contact: 'Contato' },
+          hero: {
+            badge: 'Consultoria Operacional & Gestão de Produtos',
+            title1: 'Transformando gargalos operacionais em ',
+            title2: 'Produtos Digitais.',
+            subtitle: 'Atuo na interseção entre operação de negócios e tecnologia. Como consultor e ',
+            subtitleHighlight: 'Product Builder',
+            subtitleEnd: ', desenho e implanto ecossistemas web que eliminam retrabalho, dão previsibilidade às entregas e preparam sua operação para escalar com segurança.',
+            btnView: 'Explorar soluções',
+            btnTalk: 'Iniciar conversa',
+            locationBadge: 'Ribeirão Preto, SP',
+            profileRole: 'Product Builder & Ops Consultant',
+            stat1Label: 'Produtos em Produção',
+            stat2Label: 'Discovery ao Deploy',
+            profileFocus: 'Arquitetura de processos, métricas ágeis, automação e sistemas sob medida.'
+          },
+          projects: {
+            eyebrow: 'Portfólio Executivo',
+            title: 'Soluções Construídas na Prática',
+            subtitle: 'Cada produto nasceu de uma dor real da operação. Explore os estudos de caso abaixo para conhecer o diagnóstico, a arquitetura da solução e o impacto gerado no negócio.',
+            exploreBtn: 'Ver estudo de caso'
+          },
+          testimonial: {
+            eyebrow: 'Prova Social • Voz do Cliente',
+            title: 'Quem viveu a transformação na prática',
+            text: '"Escolhi o Felipe primeiramente pela empatia e segundamente por ele me ouvir, o que é bem diferente de escutar. Tudo que eu falava ele anotava e já fazia buscas na internet para suas respostas e mais, principalmente para as próximas perguntas que viriam em seguida rsrs. Ele foi muito perspicaz em perceber que não quero ser uma \'blogueira\', mas também não posso ser invisível na internet. Tenho 50 anos e já vivi muitas coisas, tenho uma carreira consolidada mas ainda encontro muitas dificuldades em me atualizar com tantas ferramentas da internet. Então encontrei ele, que me ouviu de verdade, alma e coração, e conseguiu me ajudar a \'aparecer\', mas também a como ME FAZER SER VISTA! Parabéns pelo excelente trabalho, Felipe. Obrigada por tanto. Que mais e mais pessoas tenham a oportunidade que eu tive de encontrá-lo."',
+            role: 'Psicóloga Clínica • +20 anos de atuação',
+            context: 'Projeto: Estúdio Editorial & Playbook de IA',
+            caseBtn: 'Ver estudo de caso'
+          },
+          footer: {
+            title1: 'Pronto para destravar sua ',
+            title2: 'Operação?',
+            subtitle: 'Disponível para desafios em Product Management, liderança técnica e estruturação de processos orientados a dados.',
+            copy: 'Felipe Vieira. Desenvolvido com Visão Estratégica & Product Management.'
+          },
+          modal: {
+            previewTitle: 'Protótipo Interativo do Produto',
+            specsTitle: 'Ficha Técnica',
+            problem: '1. Diagnóstico (O Problema)',
+            solution: '2. Arquitetura da Solução',
+            value: '3. Visão de Produto & Consultoria',
+            results: '4. Impacto & Resultados',
+            simulationTitle: 'Simulação de Impacto (Cenários Projetados)',
+            simulationBadge: 'Estimativa transparente • Baseline & Benchmarks',
+            scenarios: {
+              conservador: 'Conservador',
+              realista: 'Realista',
+              otimista: 'Otimista'
+            },
+            cardProjectionLabel: 'Projeção realista',
+            closeBtn: 'Voltar ao portfólio'
+          }
+        },
+        en: {
+          htmlLang: 'en',
+          pageTitle: 'Felipe Vieira • Operational Consulting & Product Management',
+          nav: { about: 'About', solutions: 'Solutions', testimonials: 'Testimonials', contact: 'Contact' },
+          hero: {
+            badge: 'Operational Consulting & Product Management',
+            title1: 'Turning operational bottlenecks into ',
+            title2: 'Digital Products.',
+            subtitle: 'I work at the intersection of business operations and technology. As a consultant and ',
+            subtitleHighlight: 'Product Builder',
+            subtitleEnd: ', I design and deploy web ecosystems that eliminate rework, bring predictability to deliveries, and prepare your operation to scale safely.',
+            btnView: 'Explore solutions',
+            btnTalk: 'Start a conversation',
+            locationBadge: 'Ribeirão Preto, Brazil',
+            profileRole: 'Product Builder & Ops Consultant',
+            stat1Label: 'Products in Production',
+            stat2Label: 'Discovery to Deploy',
+            profileFocus: 'Process architecture, agile flow metrics, automation, and tailored web systems.'
+          },
+          projects: {
+            eyebrow: 'Executive Portfolio',
+            title: 'Solutions Built in Practice',
+            subtitle: 'Every product was born from a real operational pain point. Explore the case studies below to see the diagnosis, solution architecture, and measurable business impact.',
+            exploreBtn: 'Read case study'
+          },
+          testimonial: {
+            eyebrow: 'Social Proof • Client Voice',
+            title: 'Real impact in the client\'s own words',
+            text: '"I chose Felipe first for his empathy and second because he truly listens, which is very different from just hearing. Everything I said he noted down and immediately researched—not only to answer me, but especially to anticipate the next questions I would have. He was remarkably perceptive in understanding that I don\'t want to be an \'influencer\', yet I cannot be invisible online. I am 50 years old with a well-established career, but keeping up with so many digital tools is still challenging. Then I found him—someone who listened with heart and soul, and helped me not just \'show up\', but truly BE SEEN! Congratulations on the outstanding work, Felipe. Thank you so much. May more and more people have the opportunity I had to find you."',
+            role: 'Clinical Psychologist • 20+ years of practice',
+            context: 'Project: Editorial Studio & AI Playbook',
+            caseBtn: 'Read case study'
+          },
+          footer: {
+            title1: 'Ready to unlock your ',
+            title2: 'Operation?',
+            subtitle: 'Available for challenges in Product Management, technical leadership, and data-driven process structuring.',
+            copy: 'Felipe Vieira. Developed with Strategic Vision & Product Management.'
+          },
+          modal: {
+            previewTitle: 'Interactive Product Preview',
+            specsTitle: 'Project Specs',
+            problem: '1. Diagnosis (The Problem)',
+            solution: '2. Solution Architecture',
+            value: '3. Product & Consulting Value',
+            results: '4. Impact & Results',
+            simulationTitle: 'Impact Simulation (Projected Scenarios)',
+            simulationBadge: 'Transparent estimate • Baseline & Benchmarks',
+            scenarios: {
+              conservador: 'Conservative',
+              realista: 'Realistic',
+              otimista: 'Optimistic'
+            },
+            cardProjectionLabel: 'Realistic projection',
+            closeBtn: 'Back to portfolio'
+          }
+        }
+      };
+
+      const PROJECTS = [
+        {
+          id: 0,
+          previewType: 'editorial',
+          defaultTab: 'estudio',
+          iconKey: 'penTool',
+          colorTheme: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
+          title: {
+            pt: 'Estúdio Editorial & Playbook de IA',
+            en: 'Editorial Studio & AI Playbook'
+          },
+          category: {
+            pt: 'Saúde / Produto Local',
+            en: 'Healthcare / Local Product'
+          },
+          description: {
+            pt: 'Da sobrecarga operacional à autonomia criativa. Web App local (zero-cost, offline-first) criado sob medida para uma psicóloga clínica com +20 anos de experiência e sua equipe administrativa.',
+            en: 'Turning clinical insights into effortless content. Zero-cost, offline-first local Web App tailored for a clinical psychologist with 20+ years of experience and her front-desk team.'
+          },
+          tags: {
+            pt: ['Offline-First', 'Zero-Cost SPA', 'Estúdio Instagram', 'Playbook de IA'],
+            en: ['Offline-First', 'Zero-Cost SPA', 'Instagram Studio', 'AI Playbook']
+          },
+          cardHighlight: {
+            pt: '-80% tempo/post • R$ 0/mês de infra',
+            en: '-80% time/post • $0/mo infra cost'
+          },
+          projections: {
+            conservador: {
+              metrics: {
+                pt: [
+                  { value: '25 min', label: 'Tempo por post', detail: 'vs. ~60 min no fluxo manual' },
+                  { value: '+50%', label: 'Autonomia recepção', detail: 'Templates WhatsApp/LGPD' },
+                  { value: 'R$ 0/mês', label: 'Custo recorrente', detail: 'Arquitetura 100% local' }
+                ],
+                en: [
+                  { value: '25 min', label: 'Time per post', detail: 'vs. ~60 min manual workflow' },
+                  { value: '+50%', label: 'Front-desk autonomy', detail: 'WhatsApp/LGPD templates' },
+                  { value: '$0/mo', label: 'Recurring cost', detail: '100% local architecture' }
+                ]
+              },
+              note: {
+                pt: 'Estimativa conservadora baseada em 2 publicações semanais e uso parcial dos prompts pela secretária nas primeiras 4 semanas.',
+                en: 'Conservative estimate based on 2 weekly posts and partial prompt adoption by the assistant during the first 4 weeks.'
+              }
+            },
+            realista: {
+              metrics: {
+                pt: [
+                  { value: '12 min', label: 'Tempo por post', detail: 'Redução estimada de ~80%' },
+                  { value: '+75%', label: 'Autonomia recepção', detail: 'Cobrança e confirmação padrão' },
+                  { value: 'R$ 14,4k', label: 'Economia anual est.', detail: 'vs. retainer de agência local' }
+                ],
+                en: [
+                  { value: '12 min', label: 'Time per post', detail: '~80% estimated reduction' },
+                  { value: '+75%', label: 'Front-desk autonomy', detail: 'Standardized billing & reminders' },
+                  { value: '$2.8k/yr', label: 'Est. annual savings', detail: 'vs. local agency retainer' }
+                ]
+              },
+              note: {
+                pt: 'Projeção realista ancorada na rotina semanal com Planner Visual + Playbook de 4 passos e zero mensalidade SaaS.',
+                en: 'Realistic projection anchored in weekly Visual Planner usage + 4-step AI Playbook with zero SaaS fees.'
+              }
+            },
+            otimista: {
+              metrics: {
+                pt: [
+                  { value: '7 min', label: 'Tempo por post', detail: 'Produção em lote quinzenal' },
+                  { value: '+90%', label: 'Autonomia recepção', detail: 'Zero lembretes diários' },
+                  { value: '3+ nichos', label: 'Escala white-label', detail: 'Via Prompt Mestre parametrizado' }
+                ],
+                en: [
+                  { value: '7 min', label: 'Time per post', detail: 'Biweekly batch production' },
+                  { value: '+90%', label: 'Front-desk autonomy', detail: 'Zero daily reminders' },
+                  { value: '3+ niches', label: 'White-label scale', detail: 'Parameterized Master Prompt' }
+                ]
+              },
+              note: {
+                pt: 'Cenário otimista com produção de carrosséis em lote e replicação do template para outras clínicas e profissionais liberais.',
+                en: 'Optimistic scenario with batch carousel creation and template replication across other clinics and solo practitioners.'
+              }
+            }
+          },
+          specs: {
+            pt: [
+              { label: 'Papel', value: 'Product Designer & Front-End Builder' },
+              { label: 'Stack', value: 'HTML5, Tailwind CSS, Vanilla JavaScript, HTML2Canvas, LocalStorage' },
+              { label: 'Contexto', value: 'Saúde / Clínica de Psicologia (São José do Rio Preto, SP)' },
+              { label: 'Entrega', value: 'SPA autocontida em arquivo único (.html) + Guia Interativo de IA' }
+            ],
+            en: [
+              { label: 'Role', value: 'Product Designer & Front-End Builder' },
+              { label: 'Stack', value: 'HTML5, Tailwind CSS, Vanilla JavaScript, HTML2Canvas, LocalStorage' },
+              { label: 'Context', value: 'Healthcare / Clinical Psychology Practice (São José do Rio Preto, Brazil)' },
+              { label: 'Deliverable', value: 'Self-contained single-file SPA (.html) + Interactive AI Guide' }
+            ]
+          },
+          fullCase: {
+            context: {
+              pt: 'Com mais de duas décadas de clínica consolidada e um projeto autoral voltado ao público feminino, a psicóloga esbarrava em um dilema clássico de profissionais liberais: a distância entre o que ela queria comunicar e a fricção para colocar isso no ar. Ferramentas tradicionais de design exigiam curva de aprendizado alta, enquanto calendários engessados de agência diluíam seu tom acolhedor e ético (normas do CFP). Na retaguarda, a recepção ainda dependia de lembretes constantes para conduzir confirmações, cobranças e recibos de reembolso no WhatsApp.',
+              en: 'With over two decades of established clinical practice and an authorial project for women, the psychologist faced a classic solo-practitioner bottleneck: the gap between meaningful clinical insights and the friction of publishing them. Conventional design tools demanded a steep learning curve, while rigid agency calendars diluted her warm, ethical voice (CFP guidelines). Meanwhile, front-desk routines—confirmations, billing, and insurance receipts on WhatsApp—still relied on her constant supervision.'
+            },
+            vision: {
+              pt: 'Substituir assinaturas complexas e fluxos fragmentados por um estúdio editorial autocontido em arquivo único — onde a identidade visual da marca já nasce codificada, a edição acontece direto sobre a arte e o atendimento da clínica ganha um playbook pronto para operar sem atrito.',
+              en: 'Replace complex subscriptions and fragmented workflows with a self-contained, single-file editorial studio—where brand identity is baked into the interface, editing happens live on the canvas, and the front desk gains an operational playbook ready to run without friction.'
+            },
+            pillars: {
+              pt: [
+                { title: 'Zero-Cost & Offline-First', desc: 'SPA local em .html com persistência via LocalStorage e compressão no navegador — eliminando servidores, logins e mensalidades.' },
+                { title: 'Motor Gráfico sob Medida', desc: '9 layouts responsivos, extração automática de paleta via <canvas>, edição inline (contenteditable) e exportação em 1080×1350px.' },
+                { title: 'Playbook Operacional com LGPD', desc: 'Roteiro de IA em 4 passos e templates prontos para WhatsApp Business com trava explícita de sigilo clínico.' }
+              ],
+              en: [
+                { title: 'Zero-Cost & Offline-First', desc: 'Local .html SPA with LocalStorage persistence and browser-side compression—eliminating servers, logins, and recurring SaaS fees.' },
+                { title: 'Tailored Graphic Engine', desc: '9 responsive layouts, automatic <canvas> color extraction, live inline editing (contenteditable), and 1080×1350px PNG export.' },
+                { title: 'LGPD-Safe AI Playbook', desc: '4-step AI workflow and copy-ready WhatsApp Business templates built with strict clinical privacy guardrails.' }
+              ]
+            },
+            consulting: {
+              pt: 'Em produtos para profissionais de saúde, tecnologia boa é a que desaparece. Em vez de entregar apenas um gerador de posts, unifiquei criação de conteúdo, planejamento mensal (com exportação CSV para agendamento gratuito no Meta Business Suite) e padronização da recepção em um único ambiente calmo. O resultado devolveu horas semanais à especialista e originou uma arquitetura white-label replicável para outros negócios locais.',
+              en: 'In products built for healthcare practitioners, the best technology is the kind that gets out of the way. Rather than delivering a standalone post generator, I unified content creation, monthly planning (with CSV export for free Meta Business Suite scheduling), and front-desk communication in one calm workspace—giving hours back to the practitioner and creating a reusable white-label architecture for local businesses.'
+            },
+            results: {
+              pt: [
+                'Custo zero de infraestrutura: sem hospedagem, sem banco de dados externo e sem mensalidade para a cliente.',
+                'Redução drástica de fricção: a ideia deixa de se perder em blocos de notas e vira uma peça editorial pronta em poucos minutos.',
+                'Replicabilidade: a arquitetura validada neste caso se tornou a base de um produto escalável (Prompt Mestre parametrizado) adaptável a outros negócios locais.'
+              ],
+              en: [
+                'Zero hosting costs, zero external database, and zero monthly subscriptions for the client.',
+                'Drastic friction reduction: real clinical reflections turn into editorial-grade posts in minutes instead of getting lost in notes.',
+                'Scalable replicability: the validated architecture became a reusable white-label template (parameterized Master Prompt) adaptable to other local businesses.'
+              ]
+            },
+            clientQuote: {
+              author: 'Helen Rubia',
+              photo: './helen-rubia.jpg',
+              initials: 'HR',
+              role: {
+                pt: 'Psicóloga Clínica • +20 anos de atuação',
+                en: 'Clinical Psychologist • 20+ years of practice'
+              },
+              text: {
+                pt: 'Ele foi muito perspicaz em perceber que não quero ser uma "blogueira", mas também não posso ser invisível na internet. Ele me ouviu de verdade, alma e coração, e conseguiu me ajudar a "aparecer", mas também a como ME FAZER SER VISTA!',
+                en: 'He was remarkably perceptive in understanding that I don\'t want to be an "influencer", yet I cannot be invisible online. He truly listened with heart and soul, and helped me not just "show up", but truly BE SEEN!'
+              }
+            }
+          }
+        },
+        {
+          id: 1,
+          previewType: 'control-tower',
+          defaultTab: 'dashboard',
+          iconKey: 'barChart',
+          colorTheme: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30',
+          title: { pt: 'Torre de Controle', en: 'Control Tower' },
+          category: { pt: 'Executivo / BI', en: 'Executive / BI' },
+          description: {
+            pt: 'Torre de Controle executiva com métricas ágeis em tempo real (WIP Ativo, Taxa de Fluidez, Aging e Bloqueados), Sprint Backlog e rituais de Planning e Feedback.',
+            en: 'Executive Control Tower featuring real-time agile flow metrics (Active WIP, Flow Rate, Aging & Blocked items), Sprint Backlog, and Planning/Feedback rituals.'
+          },
+          tags: {
+            pt: ['WIP & Taxa de Fluidez', 'Scrum Rituais', 'Relatório IA', 'Gestão de Gargalos'],
+            en: ['WIP & Flow Rate', 'Scrum Rituals', 'AI Reporting', 'Bottleneck Management']
+          },
+          cardHighlight: {
+            pt: 'Fluidez 50% → 78% • -50% bloqueados',
+            en: 'Flow 50% → 78% • -50% blocked items'
+          },
+          projections: {
+            conservador: {
+              metrics: {
+                pt: [
+                  { value: '65%', label: 'Taxa de Fluidez', detail: '+15 p.p. sobre baseline de 50%' },
+                  { value: '-30%', label: 'Projetos >14 dias', detail: 'Visibilidade na Seg: Planning' },
+                  { value: '-60%', label: 'Preparo de pauta', detail: 'Exportação direta p/ TiFlux' }
+                ],
+                en: [
+                  { value: '65%', label: 'Flow Rate', detail: '+15 pp over 50% baseline' },
+                  { value: '-30%', label: 'Projects >14 days', detail: 'Surfaced in Mon: Planning' },
+                  { value: '-60%', label: 'Agenda prep time', detail: 'Direct export to TiFlux' }
+                ]
+              },
+              note: {
+                pt: 'Estimativa conservadora considerando apenas a adoção disciplinada dos rituais de Segunda (Planning) e Sexta (Feedback).',
+                en: 'Conservative estimate assuming disciplined adoption of Monday Planning and Friday Feedback rituals.'
+              }
+            },
+            realista: {
+              metrics: {
+                pt: [
+                  { value: '78%', label: 'Taxa de Fluidez', detail: '+28 p.p. sobre baseline atual' },
+                  { value: '-50%', label: 'Itens bloqueados', detail: 'De 6 para ≤3 bloqueios ativos' },
+                  { value: '10h/mês', label: 'Horas poupadas', detail: 'Fim de consolidação manual' }
+                ],
+                en: [
+                  { value: '78%', label: 'Flow Rate', detail: '+28 pp over current baseline' },
+                  { value: '-50%', label: 'Blocked items', detail: 'From 6 down to ≤3 active blockers' },
+                  { value: '10h/mo', label: 'Hours saved', detail: 'End of manual status compiling' }
+                ]
+              },
+              note: {
+                pt: 'Benchmark de squads ágeis de implantação após 2 ciclos completos de gestão visual de WIP e aging.',
+                en: 'Benchmark from agile onboarding squads after 2 full cycles of visual WIP and aging governance.'
+              }
+            },
+            otimista: {
+              metrics: {
+                pt: [
+                  { value: '88%', label: 'Taxa de Fluidez', detail: 'Fluxo contínuo estabilizado' },
+                  { value: '-75%', label: 'Projetos >14 dias', detail: 'Atuação preventiva em gargalos' },
+                  { value: '16h/mês', label: 'Horas poupadas', detail: 'Relatório IA + pauta automática' }
+                ],
+                en: [
+                  { value: '88%', label: 'Flow Rate', detail: 'Stabilized continuous flow' },
+                  { value: '-75%', label: 'Projects >14 days', detail: 'Preventive bottleneck action' },
+                  { value: '16h/mo', label: 'Hours saved', detail: 'AI Report + automated agenda' }
+                ]
+              },
+              note: {
+                pt: 'Cenário otimista combinando limites de WIP por responsável e triagem comercial preventiva antes do backlog.',
+                en: 'Optimistic scenario combining per-assignee WIP limits and preventive sales intake screening.'
+              }
+            }
+          },
+          specs: {
+            pt: [
+              { label: 'Papel', value: 'Product Manager & Tech Lead' },
+              { label: 'Stack', value: 'Web App, Métricas Kanban/WIP, Automação TiFlux' },
+              { label: 'Contexto', value: 'Gestão Executiva de Squads de Implantação' },
+              { label: 'Entrega', value: 'Painel de KPIs em Tempo Real + Rituais Scrum' }
+            ],
+            en: [
+              { label: 'Role', value: 'Product Manager & Tech Lead' },
+              { label: 'Stack', value: 'Web App, Kanban/WIP Metrics, TiFlux Automation' },
+              { label: 'Context', value: 'Executive Management of Onboarding Squads' },
+              { label: 'Deliverable', value: 'Real-Time KPI Dashboard + Scrum Rituals' }
+            ]
+          },
+          fullCase: {
+            context: {
+              pt: 'A liderança conduzia as entregas de implantação no escuro: não existia leitura consolidada de quantos projetos estavam em andamento simultâneo (WIP), onde o fluxo travava ou quais lojas já ultrapassavam o SLA saudável. Sem sinais visuais de alerta, as reuniões semanais consumiam energia levantando status manualmente em vez de destravar gargalos — fazendo a operação agir apenas quando o atraso já tinha virado atrito com o cliente.',
+              en: 'Leadership was steering deployments blind: there was no consolidated view of active Work-in-Progress (WIP), where delivery stalled, or which accounts were breaching healthy SLAs. Without early warning signals, weekly squad meetings burned time manually gathering status updates instead of resolving bottlenecks—forcing the team to react only after delays had already escalated into customer friction.'
+            },
+            vision: {
+              pt: 'Transformar dados dispersos de operação em um painel executivo de fluxo contínuo — conectando indicadores vitais de WIP, fluidez e aging diretamente aos rituais semanais da squad para que cada gargalo vire ação imediata.',
+              en: 'Turn scattered operational data into an executive continuous-flow command center—connecting vital WIP, flow rate, and aging indicators directly to the squad\'s weekly rituals so every bottleneck triggers immediate action.'
+            },
+            pillars: {
+              pt: [
+                { title: 'Telemetria de Fluxo em Tempo Real', desc: 'Leitura instantânea de WIP Ativo, Taxa de Fluidez, Tempo em Aberto e Projetos Bloqueados com filtro por squad e origem.' },
+                { title: 'Sprint Backlog Orientado a Risco', desc: 'Exposição clara de aging em dias, responsável e percentual de conclusão para priorizar o que ameaça o prazo.' },
+                { title: 'Rituais & Síntese Executiva', desc: 'Módulo integrado de Seg: Planning e Sex: Feedback com Relatório IA e exportação da pauta formatada para o TiFlux.' }
+              ],
+              en: [
+                { title: 'Real-Time Flow Telemetry', desc: 'Instant readouts of Active WIP, Flow Rate, Open Aging, and Blocked Projects filterable by squad and sales origin.' },
+                { title: 'Risk-Driven Sprint Backlog', desc: 'Clear exposure of project age in days, assignee, and completion rate to prioritize whatever threatens SLA.' },
+                { title: 'Rituals & Executive Synthesis', desc: 'Integrated Mon: Planning and Fri: Feedback workflows with AI Reporting and formatted TiFlux agenda export.' }
+              ]
+            },
+            consulting: {
+              pt: 'Dashboard que ninguém abre na segunda-feira de manhã é apenas decoração. O salto de valor aqui foi embutir o dado dentro do ritual de gestão: ao listar automaticamente os projetos bloqueados e com mais de 14 dias em aberto na abertura da Planning, o sistema eliminou a subjetividade nas cobranças, trouxe previsibilidade de capacidade e elevou a maturidade ágil da liderança.',
+              en: 'A dashboard nobody opens on Monday morning is just decoration. The real leverage came from embedding telemetry inside the management cadence: by automatically surfacing blocked accounts and projects aging past 14 days at the start of Planning, the product removed guesswork from follow-ups, clarified team capacity, and elevated leadership maturity.'
+            },
+            results: {
+              pt: [
+                'Visibilidade instantânea de WIP Ativo, Taxa de Fluidez, Tempo em Aberto e Projetos Bloqueados.',
+                'Rituais estruturados (Seg: Planning e Sex: Feedback) com foco automático nos projetos em risco (>14 dias).',
+                'Geração de Relatório IA e cópia formatada da pauta para o TiFlux com um clique.'
+              ],
+              en: [
+                'Instant visibility into Active WIP, Flow Rate, Open Aging, and Blocked Projects.',
+                'Structured weekly rituals (Mon: Planning & Fri: Feedback) automatically highlighting at-risk items (>14 days).',
+                'One-click AI Report generation and formatted agenda export directly to TiFlux.'
+              ]
+            }
+          }
+        },
+        {
+          id: 2,
+          previewType: 'implantador',
+          defaultTab: 'escopo',
+          iconKey: 'layout',
+          colorTheme: 'bg-emerald-500/15 text-[#98E8C1] border-emerald-400/30',
+          title: { pt: 'Portal do Implantador', en: 'Implementation Portal' },
+          category: { pt: 'Operacional / Onboarding', en: 'Operational / Onboarding' },
+          description: {
+            pt: 'Cockpit completo de gestão de implantações com escopo modular, geração de laudo técnico, checklists dinâmicos por fase e assistente de IA para relatórios.',
+            en: 'End-to-end onboarding cockpit featuring modular scope setup, technical inspection reports, dynamic phase checklists, and an AI log assistant.'
+          },
+          tags: {
+            pt: ['Gestão de Onboarding', 'Checklists Dinâmicos', 'Assistente IA', 'Integração TiFlux'],
+            en: ['Onboarding Management', 'Dynamic Checklists', 'AI Log Assistant', 'TiFlux Integration']
+          },
+          cardHighlight: {
+            pt: '-65% retrabalho • -75% tempo de log',
+            en: '-65% rework • -75% log writing time'
+          },
+          projections: {
+            conservador: {
+              metrics: {
+                pt: [
+                  { value: '-35%', label: 'Retrabalho técnico', detail: 'Filtro + Laudo Técnico padrão' },
+                  { value: '-50%', label: 'Tempo de apontamento', detail: 'Assistente IA de relatórios' },
+                  { value: '85%', label: 'Aderência checklist', detail: 'Execução guiada em 6 etapas' }
+                ],
+                en: [
+                  { value: '-35%', label: 'Technical rework', detail: 'Filter + Standard Tech Report' },
+                  { value: '-50%', label: 'Log writing time', detail: 'AI log assistant' },
+                  { value: '85%', label: 'Checklist adherence', detail: 'Guided 6-step execution' }
+                ]
+              },
+              note: {
+                pt: 'Estimativa inicial nas primeiras implantações utilizando o checklist dinâmico e o Laudo Técnico de vistoria.',
+                en: 'Initial estimate across early deployments using dynamic checklists and the standardized Technical Report.'
+              }
+            },
+            realista: {
+              metrics: {
+                pt: [
+                  { value: '-65%', label: 'Retrabalho pré-Go-Live', detail: 'Módulos vinculados ao checklist' },
+                  { value: '-75%', label: 'Tempo de apontamento', detail: 'Chat WhatsApp → log TiFlux' },
+                  { value: '+25%', label: 'Capacidade / analista', detail: 'Menos alternância de contexto' }
+                ],
+                en: [
+                  { value: '-65%', label: 'Pre-Go-Live rework', detail: 'Modules auto-linked to checklists' },
+                  { value: '-75%', label: 'Log writing time', detail: 'WhatsApp chat → TiFlux log' },
+                  { value: '+25%', label: 'Capacity / analyst', detail: 'Less context switching' }
+                ]
+              },
+              note: {
+                pt: 'Projeção baseada na eliminação de esquecimentos de rede/SQL/PDV e na automação dos registros diários no TiFlux.',
+                en: 'Projection grounded in eliminating network/SQL/POS setup misses and automating daily TiFlux status logs.'
+              }
+            },
+            otimista: {
+              metrics: {
+                pt: [
+                  { value: '-85%', label: 'Retrabalho pré-Go-Live', detail: 'Fluxo padronizado ponta a ponta' },
+                  { value: '-85%', label: 'Tempo de apontamento', detail: 'Sincronização em 1 clique' },
+                  { value: '+40%', label: 'Capacidade / analista', detail: 'Onboarding escalável' }
+                ],
+                en: [
+                  { value: '-85%', label: 'Pre-Go-Live rework', detail: 'End-to-end standardized flow' },
+                  { value: '-85%', label: 'Log writing time', detail: 'One-click synchronization' },
+                  { value: '+40%', label: 'Capacity / analyst', detail: 'Scalable onboarding' }
+                ]
+              },
+              note: {
+                pt: 'Cenário com integração plena ao Handoff Comercial e uso sistemático da Matriz de Escuta Ativa em todas as lojas.',
+                en: 'Scenario with full Commercial Handoff integration and systematic use of the Active Listening Matrix.'
+              }
+            }
+          },
+          specs: {
+            pt: [
+              { label: 'Papel', value: 'Product Owner & Full-Stack Builder' },
+              { label: 'Stack', value: 'SPA Dark Mode, Checklists Reativos, API TiFlux' },
+              { label: 'Contexto', value: 'Operação de Implantação ERP / Foodservice (XMenu)' },
+              { label: 'Entrega', value: 'Cockpit em 6 Etapas + Assistente de Apontamentos' }
+            ],
+            en: [
+              { label: 'Role', value: 'Product Owner & Full-Stack Builder' },
+              { label: 'Stack', value: 'Dark Mode SPA, Reactive Checklists, TiFlux API' },
+              { label: 'Context', value: 'ERP / Foodservice Onboarding Operations (XMenu)' },
+              { label: 'Deliverable', value: '6-Step Cockpit + Automated Log Assistant' }
+            ]
+          },
+          fullCase: {
+            context: {
+              pt: 'No foodservice, um detalhe esquecido antes do Go-Live — uma impressora de cozinha fora da rede, uma regra fiscal ou um módulo não validado — para a operação de um restaurante inteiro na inauguração. Antes do portal, escopos comerciais, vistorias de infraestrutura e checklists viviam espalhados em anotações individuais, gerando retrabalho técnico, dependência de memória e horas perdidas redigindo apontamentos manuais no TiFlux.',
+              en: 'In foodservice ERP deployments, a single overlooked detail before Go-Live—an unconfigured kitchen printer, a tax rule, or an unchecked module—can halt an entire restaurant on opening day. Previously, sales scopes, infrastructure checks, and deployment steps lived in scattered personal notes, causing technical rework, memory reliance, and hours lost manually writing TiFlux logs.'
+            },
+            vision: {
+              pt: 'Orquestrar toda a jornada de implantação em um cockpit único e orientado por estado — onde o escopo contratado monta automaticamente o roteiro técnico de execução e a documentação do atendimento é estruturada por IA sem parar o especialista.',
+              en: 'Orchestrate the entire deployment journey in a single state-driven cockpit—where the contracted scope automatically builds the technical execution roadmap and AI structures session logs without slowing down the specialist.'
+            },
+            pillars: {
+              pt: [
+                { title: 'Checklist Dinâmico por Escopo', desc: 'A seleção de módulos (PDV, Delivery, XBot, KDS, Fiscal) gera automaticamente as tarefas de Filtro, Infra, Cardápio, Teste e Go-Live.' },
+                { title: 'Laudo Técnico Padronizado', desc: 'Vistoria inicial estruturada de servidor, rede IP e acesso remoto com template validado e compartilhamento em um clique.' },
+                { title: 'Assistente IA de Evidências', desc: 'Converte históricos brutos de conversa no WhatsApp em apontamentos técnicos limpos e sincronizados direto com o TiFlux.' }
+              ],
+              en: [
+                { title: 'Scope-Driven Dynamic Checklists', desc: 'Selecting modules (POS, Delivery, XBot, KDS, Tax) auto-generates tailored tasks across Filter, Infra, Menu, Testing, and Go-Live.' },
+                { title: 'Standardized Technical Report', desc: 'Structured pre-flight inspection for server, static IP, and remote access with one-click client sharing.' },
+                { title: 'AI Evidence & Log Assistant', desc: 'Transforms raw WhatsApp chat threads into clean, structured technical logs synced directly to TiFlux.' }
+              ]
+            },
+            consulting: {
+              pt: 'Equipes técnicas rejeitam ferramentas que parecem burocracia extra. Desenhei o portal para devolver tempo ao implantador desde o primeiro uso: em vez de obrigá-lo a preencher relatórios longos, o sistema usa o que ele já conversa no WhatsApp para gerar o registro oficial no TiFlux. Assim, a padronização deixou de ser cobrança da supervisão e virou o caminho mais rápido para concluir uma loja.',
+              en: 'Technical teams reject tools that feel like extra paperwork. I designed the portal to give time back to specialists from day one: instead of forcing lengthy status reports, it turns existing WhatsApp updates into official TiFlux logs. Standardization stopped being a management mandate and became the fastest path to taking a restaurant live.'
+            },
+            results: {
+              pt: [
+                'Padronização completa em 6 etapas, da vistoria técnica inicial (Laudo) ao Go-Live.',
+                'Checklists dinâmicos adaptados automaticamente aos módulos contratados de cada cliente.',
+                'Assistente de IA que converte histórico bruto do WhatsApp em apontamento pronto para o TiFlux.'
+              ],
+              en: [
+                'Complete 6-step standardization, from initial Technical Inspection Report to Go-Live.',
+                'Dynamic checklists automatically tailored to each customer contracted modules.',
+                'AI Assistant converting raw WhatsApp chat logs into structured TiFlux entries in one click.'
+              ]
+            }
+          }
+        },
+        {
+          id: 3,
+          previewType: 'academia',
+          defaultTab: 'trilhas',
+          iconKey: 'graduationCap',
+          colorTheme: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+          title: { pt: 'Academia de Implantação', en: 'Implementation Academy' },
+          category: { pt: 'Pessoas & Enablement', en: 'People & Enablement' },
+          description: {
+            pt: 'Universidade corporativa com login Google Workspace, 5 trilhas técnicas estruturadas (do PDV ao Estoque/XML), quizzes de fixação e busca instantânea.',
+            en: 'Corporate academy with Google Workspace SSO, 5 structured technical tracks (from POS to Inventory/XML), comprehension quizzes, and instant lesson search.'
+          },
+          tags: {
+            pt: ['Google Workspace SSO', 'Trilhas por Nível', 'Quizzes de Fixação', 'Busca Indexada'],
+            en: ['Google Workspace SSO', 'Level-Based Tracks', 'Comprehension Quizzes', 'Indexed Search']
+          },
+          cardHighlight: {
+            pt: '-45% ramp-up • 24h/mês seniores poupadas',
+            en: '-45% ramp-up • 24h/mo senior time saved'
+          },
+          projections: {
+            conservador: {
+              metrics: {
+                pt: [
+                  { value: '-25%', label: 'Tempo de ramp-up', detail: 'Trilha base assíncrona (35h)' },
+                  { value: '12h/mês', label: 'Seniores poupados', detail: 'Redução de dúvidas básicas' },
+                  { value: '85%', label: 'Aprovação quizzes', detail: 'Verificação de compreensão' }
+                ],
+                en: [
+                  { value: '-25%', label: 'Ramp-up time', detail: 'Async core track (35h)' },
+                  { value: '12h/mo', label: 'Senior hours saved', detail: 'Fewer repetitive questions' },
+                  { value: '85%', label: 'Quiz pass rate', detail: 'Comprehension verification' }
+                ]
+              },
+              note: {
+                pt: 'Estimativa conservadora considerando o uso da Academia apenas na primeira semana de integração de novos colaboradores.',
+                en: 'Conservative estimate assuming Academy usage solely during week-one onboarding of new hires.'
+              }
+            },
+            realista: {
+              metrics: {
+                pt: [
+                  { value: '-45%', label: 'Tempo de ramp-up', detail: '5 trilhas progressivas' },
+                  { value: '24h/mês', label: 'Seniores poupados', detail: 'Consulta via busca indexada' },
+                  { value: '95%', label: 'Domínio pré-Go-Live', detail: 'Certificação interna auditável' }
+                ],
+                en: [
+                  { value: '-45%', label: 'Ramp-up time', detail: '5 progressive tracks' },
+                  { value: '24h/mo', label: 'Senior hours saved', detail: 'Self-service indexed search' },
+                  { value: '95%', label: 'Pre-Go-Live readiness', detail: 'Auditable internal mastery' }
+                ]
+              },
+              note: {
+                pt: 'Benchmark interno de trilhas corporativas com quizzes obrigatórios antes de assumir clientes em produção.',
+                en: 'Internal benchmark for corporate learning tracks with mandatory comprehension checks prior to live deployments.'
+              }
+            },
+            otimista: {
+              metrics: {
+                pt: [
+                  { value: '-60%', label: 'Tempo de ramp-up', detail: 'Autonomia técnica acelerada' },
+                  { value: '36h/mês', label: 'Seniores poupados', detail: 'Base viva de conhecimento' },
+                  { value: '-70%', label: 'Dúvidas recorrentes', detail: 'Busca rápida + fallback mobile' }
+                ],
+                en: [
+                  { value: '-60%', label: 'Ramp-up time', detail: 'Accelerated technical autonomy' },
+                  { value: '36h/mo', label: 'Senior hours saved', detail: 'Living knowledge base' },
+                  { value: '-70%', label: 'Recurring questions', detail: 'Quick search + mobile fallback' }
+                ]
+              },
+              note: {
+                pt: 'Cenário de adoção contínua como guia de bolso em campo (inclusive via player mobile Google Drive).',
+                en: 'Scenario of ongoing adoption as a field pocket guide (including mobile Google Drive video fallback).'
+              }
+            }
+          },
+          specs: {
+            pt: [
+              { label: 'Papel', value: 'Learning Product Designer & Builder' },
+              { label: 'Stack', value: 'LMS Web App, Google Workspace SSO, Busca Indexada' },
+              { label: 'Contexto', value: 'Capacitação Interna & Enablement Técnico' },
+              { label: 'Entrega', value: '5 Trilhas (35h) + Quizzes + Tracking Individual' }
+            ],
+            en: [
+              { label: 'Role', value: 'Learning Product Designer & Builder' },
+              { label: 'Stack', value: 'LMS Web App, Google Workspace SSO, Indexed Search' },
+              { label: 'Context', value: 'Internal Training & Technical Enablement' },
+              { label: 'Deliverable', value: '5 Tracks (35h) + Quizzes + Individual Progress' }
+            ]
+          },
+          fullCase: {
+            context: {
+              pt: 'Cada nova contratação no time de implantação criava um paradoxo operacional: para formar um novo analista, era preciso retirar um especialista sênior da linha de frente por semanas. Além disso, dúvidas recorrentes sobre licenciamento no ADM Master, parametrização fiscal e entrada de notas XML fragmentavam o suporte interno e limitavam a velocidade com que a operação conseguia absorver novos clientes.',
+              en: 'Every new hire on the onboarding team triggered an operational paradox: ramping up one junior specialist required pulling a senior analyst off live deployments for weeks. Meanwhile, recurring questions around ADM Master licensing, tax rules, and XML invoice intake fragmented internal support and capped how fast operations could absorb new revenue.'
+            },
+            vision: {
+              pt: 'Converter o conhecimento tácito dos especialistas em uma universidade corporativa auditável — com acesso via Google Workspace, trilhas progressivas por nível de complexidade, validação obrigatória de aprendizado e busca instantânea para consulta em campo.',
+              en: 'Convert specialists\' tacit tribal knowledge into an auditable corporate university—authenticated via Google Workspace, structured into progressive skill tracks, gated by comprehension checks, and indexed for instant field lookup.'
+            },
+            pillars: {
+              pt: [
+                { title: 'Acesso Corporativo & Progresso Real', desc: 'Login integrado ao Google Workspace com rastreamento individual de aulas concluídas ao longo de 5 trilhas (35h).' },
+                { title: 'Trilhas Progressivas + Quizzes', desc: 'Do PDV básico ao Controle de Estoque/XML, com Verificação de Compreensão e feedback imediato antes de avançar.' },
+                { title: 'Busca Indexada & Player Mobile', desc: 'Localização instantânea de aulas por palavra-chave e fallback nativo via Google Drive para consulta rápida no celular.' }
+              ],
+              en: [
+                { title: 'Corporate SSO & Progress Tracking', desc: 'Google Workspace authentication with individual lesson completion tracking across 5 structured tracks (35h).' },
+                { title: 'Progressive Tracks + Quizzes', desc: 'From core POS to Inventory/XML, featuring mandatory Comprehension Checks with instant feedback before advancing.' },
+                { title: 'Indexed Search & Mobile Player', desc: 'Instant keyword lookup across lessons plus Google Drive fallback for frictionless field reference on mobile.' }
+              ]
+            },
+            consulting: {
+              pt: 'Pastas cheias de PDFs e vídeos soltos no Drive não escalam porque ninguém sabe por onde começar nem se o conteúdo foi absorvido. Ao estruturar o playbook técnico como produto educacional — com pré-requisitos claros, verificação ativa de entendimento e busca rápida para o dia a dia — desacoplamos o crescimento da equipe da disponibilidade dos seniores.',
+              en: 'Shared folders packed with PDFs and unindexed videos do not scale because nobody knows where to start or whether concepts stuck. By productizing the technical playbook—with clear prerequisites, active comprehension gates, and instant daily lookup—we decoupled team scaling from senior analyst availability.'
+            },
+            results: {
+              pt: [
+                '5 trilhas completas cobrindo 100% da jornada técnica (35 horas de conteúdo estruturado).',
+                'Quizzes interativos (Verificação de Compreensão) e barra de progresso individual salvos por colaborador.',
+                'Busca instantânea por palavra-chave e player adaptado para mobile (fallback Google Drive).'
+              ],
+              en: [
+                '5 comprehensive tracks covering 100% of the technical journey (35 hours of structured content).',
+                'Interactive comprehension quizzes and individual progress tracking saved per team member.',
+                'Instant keyword search across modules and mobile-friendly video player with Google Drive fallback.'
+              ]
+            }
+          }
+        },
+        {
+          id: 4,
+          previewType: 'handoff',
+          defaultTab: 'wizard',
+          iconKey: 'briefcase',
+          colorTheme: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
+          title: { pt: 'Portal de Handoff', en: 'Handoff Portal' },
+          category: { pt: 'Vendas / Operações', en: 'Sales / Operations' },
+          description: {
+            pt: 'Portal Comercial com wizard de Handoff em 5 etapas (segmento, CNPJ, escopos e módulos), abertura automática de chamado no TiFlux e acompanhamento em tempo real para vendedores.',
+            en: 'Commercial Portal featuring a 5-step Handoff wizard (segment, tax ID, scopes & modules), automated TiFlux ticket creation, and real-time tracking for sales reps.'
+          },
+          tags: {
+            pt: ['Wizard 5 Etapas', 'Handoff Estruturado', 'Integração TiFlux', 'Self-Service Comercial'],
+            en: ['5-Step Wizard', 'Structured Handoff', 'TiFlux Integration', 'Sales Self-Service']
+          },
+          cardHighlight: {
+            pt: '-85% devoluções • <3 min abertura chamado',
+            en: '-85% contract returns • <3 min ticket intake'
+          },
+          projections: {
+            conservador: {
+              metrics: {
+                pt: [
+                  { value: '-50%', label: 'Devoluções de venda', detail: 'Campos fiscais obrigatórios' },
+                  { value: '4 min', label: 'Tempo de Handoff', detail: 'Fluxo guiado em 5 etapas' },
+                  { value: '-40%', label: 'Pings de cobrança', detail: 'Dashboard de Chamados' }
+                ],
+                en: [
+                  { value: '-50%', label: 'Contract returns', detail: 'Mandatory tax/scope fields' },
+                  { value: '4 min', label: 'Handoff intake time', detail: 'Guided 5-step flow' },
+                  { value: '-40%', label: 'Status pings in chat', detail: 'Tickets Dashboard' }
+                ]
+              },
+              note: {
+                pt: 'Estimativa inicial considerando a validação obrigatória de CNPJ, segmento e escopo modular na entrada.',
+                en: 'Initial estimate accounting for mandatory Tax ID, segment, and modular scope validation at intake.'
+              }
+            },
+            realista: {
+              metrics: {
+                pt: [
+                  { value: '-85%', label: 'Devoluções de venda', detail: 'Escopo 100% estruturado' },
+                  { value: '< 3 min', label: 'Abertura de chamado', detail: 'Vínculo direto ao ID TiFlux' },
+                  { value: '-75%', label: 'Pings de cobrança', detail: 'Tracking self-service comercial' }
+                ],
+                en: [
+                  { value: '-85%', label: 'Contract returns', detail: '100% structured scope' },
+                  { value: '< 3 min', label: 'Ticket creation', detail: 'Direct TiFlux ID link' },
+                  { value: '-75%', label: 'Status pings in chat', detail: 'Sales self-service tracking' }
+                ]
+              },
+              note: {
+                pt: 'Projeção baseada na eliminação de ruído entre Comercial e Implantação com rastreamento sincronizado.',
+                en: 'Projection based on eliminating friction between Sales and Onboarding via synced status tracking.'
+              }
+            },
+            otimista: {
+              metrics: {
+                pt: [
+                  { value: '-95%', label: 'Devoluções de venda', detail: 'Zero retrabalho na triagem' },
+                  { value: '< 24h', label: 'Início do onboarding', detail: 'Entrada limpa na fila' },
+                  { value: '-90%', label: 'Pings de cobrança', detail: 'Autonomia total dos closers' }
+                ],
+                en: [
+                  { value: '-95%', label: 'Contract returns', detail: 'Zero intake triage rework' },
+                  { value: '< 24h', label: 'Onboarding kickoff', detail: 'Clean pipeline entry' },
+                  { value: '-90%', label: 'Status pings in chat', detail: 'Full closer autonomy' }
+                ]
+              },
+              note: {
+                pt: 'Cenário com adoção de 100% do time comercial e sincronização contínua de status entre portais.',
+                en: 'Scenario with 100% sales team adoption and continuous cross-portal status synchronization.'
+              }
+            }
+          },
+          specs: {
+            pt: [
+              { label: 'Papel', value: 'Product Manager & Process Architect' },
+              { label: 'Stack', value: 'Wizard 5 Etapas, Integração TiFlux, Sync em Tempo Real' },
+              { label: 'Contexto', value: 'Interface Comercial (SDRs/Closers) → Implantação' },
+              { label: 'Entrega', value: 'Portal Comercial + Rastreador de Chamados' }
+            ],
+            en: [
+              { label: 'Role', value: 'Product Manager & Process Architect' },
+              { label: 'Stack', value: '5-Step Wizard, TiFlux Integration, Real-Time Sync' },
+              { label: 'Context', value: 'Sales (SDRs/Closers) → Onboarding Interface' },
+              { label: 'Deliverable', value: 'Commercial Portal + Live Ticket Tracker' }
+            ]
+          },
+          fullCase: {
+            context: {
+              pt: 'A transição entre Vendas e Implantação era o maior ponto de atrito entre áreas: contratos chegavam sem dados fiscais completos, com divergências sobre módulos adicionais vendidos e sem contexto operacional do restaurante. Na ponta comercial, os vendedores ficavam no escuro após fechar a venda, interrompendo a equipe técnica diariamente para saber se o cliente já havia iniciado.',
+              en: 'The transition from Sales to Onboarding was the sharpest cross-team friction point: deals arrived missing tax details, with ambiguity around sold add-on modules and zero operational context. On the commercial side, reps went blind after closing, pinging technical specialists daily to ask whether their client had started.'
+            },
+            vision: {
+              pt: 'Construir uma ponte digital entre Receita e Entrega por meio de um wizard comercial em 5 etapas — que valida os dados críticos no ato do fechamento, abre automaticamente o chamado no TiFlux e devolve rastreabilidade em tempo real ao vendedor.',
+              en: 'Build a digital bridge between Revenue and Delivery through a 5-step commercial wizard—validating critical data at the moment of close, auto-creating the TiFlux ticket, and giving sales reps real-time tracking.'
+            },
+            pillars: {
+              pt: [
+                { title: 'Wizard Comercial em 5 Etapas', desc: 'Captura guiada de segmento (Restaurante, Burguer, Pizzaria, Bar), CNPJ/CPF, decisor e prazo desejado em menos de 3 minutos.' },
+                { title: 'Contrato Modular Padronizado', desc: 'Mapeamento visual dos Escopos Principais e Módulos Adicionais que já alimentam o checklist técnico da implantação.' },
+                { title: 'Auto-Ticketing & Self-Service', desc: 'Vínculo direto com o ID TiFlux e Dashboard de Chamados sincronizado para o vendedor acompanhar o avanço sem ruído.' }
+              ],
+              en: [
+                { title: '5-Step Commercial Wizard', desc: 'Guided capture of segment (Restaurant, Burger, Pizzeria, Bar), Tax ID, decision-maker, and target date in under 3 minutes.' },
+                { title: 'Standardized Modular Contract', desc: 'Visual selection of Core Scopes and Add-on Modules that directly feed the technical onboarding checklist.' },
+                { title: 'Auto-Ticketing & Self-Service', desc: 'Direct TiFlux ID binding and a synced Tickets Dashboard so sales reps track progress without operational pings.' }
+              ]
+            },
+            consulting: {
+              pt: 'Handoff entre Vendas e Operações falha quando a área técnica exige um formulário burocrático que o comercial se recusa a preencher. Atuei como mediador de produto para definir o conjunto mínimo e inegociável de dados para o kickoff, desenhando uma experiência rápida e visual onde o vendedor ganha autonomia e a implantação recebe o projeto pronto para executar.',
+              en: 'Sales-to-Ops handoffs fail when technical teams demand a bloated form that reps refuse to fill out. I mediated between both leaders to define the minimum non-negotiable dataset for kickoff, designing a fast visual experience where reps gain self-service visibility and onboarding receives deployment-ready projects.'
+            },
+            results: {
+              pt: [
+                'Wizard guiado em 5 etapas garantindo 100% dos dados fiscais, segmento e escopo modular na entrada.',
+                'Abertura automatizada vinculada ao ID TiFlux e envio imediato para a fila de implantação.',
+                'Dashboard de Chamados com botão Sincronizar dando autonomia total para o time comercial.'
+              ],
+              en: [
+                'Guided 5-step wizard ensuring 100% of tax data, segment, and modular scope upon intake.',
+                'Automated ticket creation linked to TiFlux ID and instant routing to the onboarding pipeline.',
+                'Synced Tickets Dashboard giving the commercial team full self-service status visibility.'
+              ]
+            }
+          }
+        },
+        {
+          id: 5,
+          previewType: 'rabico',
+          defaultTab: 'transf',
+          iconKey: 'arrowLeftRight',
+          colorTheme: 'bg-teal-500/15 text-teal-300 border-teal-400/30',
+          title: { pt: 'Controle Operacional • Rabicó', en: 'Operational Control Hub • Rabicó' },
+          category: { pt: 'Foodservice & Supply Chain', en: 'Foodservice & Supply Chain' },
+          description: {
+            pt: 'Plataforma web offline-first que organiza transferências entre unidades, calcula rendimento e Fator de Correção no porcionamento e padroniza compras.',
+            en: 'Offline-first web platform that orchestrates inter-unit transfers, calculates portioning yield and Correction Factor, and standardizes purchasing.'
+          },
+          tags: {
+            pt: ['Foodservice', 'Offline-First', 'Ficha Técnica & FC', 'Automação WhatsApp'],
+            en: ['Foodservice', 'Offline-First', 'Yield & Correction Factor', 'WhatsApp Automation']
+          },
+          cardHighlight: {
+            pt: '100% rastreio • -60% tempo de compras',
+            en: '100% traceability • -60% purchasing time'
+          },
+          projections: {
+            conservador: {
+              metrics: {
+                pt: [
+                  { value: '100%', label: 'Rastreio de remessas', detail: 'Protocolos TRF e CMP' },
+                  { value: '-35%', label: 'Fechamento compras', detail: 'Parser por setor' },
+                  { value: '+20%', label: 'Acuracidade técnica', detail: 'Cálculo auto de FC' }
+                ],
+                en: [
+                  { value: '100%', label: 'Transfer traceability', detail: 'TRF & CMP protocols' },
+                  { value: '-35%', label: 'Purchasing close time', detail: 'Sector-based parser' },
+                  { value: '+20%', label: 'Recipe accuracy', detail: 'Auto CF calculation' }
+                ]
+              },
+              note: {
+                pt: 'Estimativa conservadora nas primeiras semanas de operação offline-first com registro obrigatório de saída.',
+                en: 'Conservative estimate during initial weeks of offline-first operation with mandatory transfer logging.'
+              }
+            },
+            realista: {
+              metrics: {
+                pt: [
+                  { value: '100%', label: 'Rastreio & backup', detail: 'Planilha central + CSV local' },
+                  { value: '-60%', label: 'Fechamento compras', detail: 'Cozinha, Bar e Limpeza' },
+                  { value: '-18%', label: 'Desvios de porção', detail: 'Controle de apara e rendimento' }
+                ],
+                en: [
+                  { value: '100%', label: 'Audit & backup', detail: 'Central sheet + local CSV' },
+                  { value: '-60%', label: 'Purchasing close time', detail: 'Kitchen, Bar & Cleaning' },
+                  { value: '-18%', label: 'Portioning variance', detail: 'Trim loss & yield control' }
+                ]
+              },
+              note: {
+                pt: 'Benchmark de foodservice multi-unidade após padronização do Fator de Correção e comprovantes formatados no WhatsApp.',
+                en: 'Multi-unit foodservice benchmark after standardizing Correction Factors and WhatsApp receipts.'
+              }
+            },
+            otimista: {
+              metrics: {
+                pt: [
+                  { value: 'Zero', label: 'Extravio sem registro', detail: 'Protocolo e portador auditados' },
+                  { value: '-75%', label: 'Fechamento compras', detail: 'Consolidação imediata' },
+                  { value: '+4,5 p.p.', label: 'Margem em proteínas', detail: 'Revisão histórica de FC' }
+                ],
+                en: [
+                  { value: 'Zero', label: 'Unlogged transfers', detail: 'Audited protocol & handler' },
+                  { value: '-75%', label: 'Purchasing close time', detail: 'Instant consolidation' },
+                  { value: '+4.5 pp', label: 'Protein margin gain', detail: 'Historical CF tuning' }
+                ]
+              },
+              note: {
+                pt: 'Cenário de pleno uso diário na praça de porcionamento e revisão mensal de fichas técnicas com base histórica.',
+                en: 'Scenario of full daily usage at the portioning station and monthly recipe tuning using historical logs.'
+              }
+            }
+          },
+          specs: {
+            pt: [
+              { label: 'Papel', value: 'Operational Consultant & Product Builder' },
+              { label: 'Stack', value: 'PWA Offline-First, Sync Queue, Google Sheets, CSV' },
+              { label: 'Contexto', value: 'Operação Multi-Unidade Foodservice (Rabicó)' },
+              { label: 'Entrega', value: '4 Módulos Operacionais + Comprovantes WhatsApp' }
+            ],
+            en: [
+              { label: 'Role', value: 'Operational Consultant & Product Builder' },
+              { label: 'Stack', value: 'Offline-First PWA, Sync Queue, Google Sheets, CSV' },
+              { label: 'Context', value: 'Multi-Unit Foodservice Operations (Rabicó)' },
+              { label: 'Deliverable', value: '4 Operational Modules + WhatsApp Receipts' }
+            ]
+          },
+          fullCase: {
+            context: {
+              pt: 'Em uma operação gastronômica multi-unidade (Botânico e Procópio), o ritmo intenso da cozinha fazia com que transferências de insumos, apuração de perdas no porcionamento de proteínas e pedidos de compra por setor acontecessem via mensagens informais e anotações soltas. Sem protocolo de custódia nem histórico de rendimento, a gestão perdia rastreabilidade de estoque e visibilidade real sobre o CMV.',
+              en: 'In a fast-paced multi-unit hospitality operation (Botânico and Procópio), kitchen rush meant inter-store ingredient transfers, protein portioning trim losses, and sector purchase orders ran through informal chat messages and loose notes. Without custody protocols or yield logs, management lacked inventory traceability and real visibility into food cost (COGS).'
+            },
+            vision: {
+              pt: 'Entregar um hub operacional Offline-First desenhado para a realidade do chão de cozinha — impondo rastreabilidade por protocolo em cada movimentação, automatizando o cálculo de rendimento e Fator de Correção e integrando WhatsApp e planilha central sem fricção.',
+              en: 'Deliver an Offline-First operational hub engineered for kitchen-floor reality—enforcing protocol-backed traceability on every movement, automating yield and Correction Factor math, and bridging WhatsApp with a central ledger seamlessly.'
+            },
+            pillars: {
+              pt: [
+                { title: 'Resiliência Offline-First & Fila Sync', desc: 'Registro garantido mesmo com oscilação de internet, fila transparente de sincronização e exportação de backup em CSV.' },
+                { title: 'Engenharia de Porcionamento & FC', desc: 'Cálculo instantâneo de Peso Líquido, Apara/Perda, Rendimento (%) e Fator de Correção para alimentar a ficha técnica.' },
+                { title: 'Protocolos TRF/CMP & Comprovante WhatsApp', desc: 'Guias obrigatórias com responsável/portador e mensagens formatadas automaticamente para grupos operacionais e planilha.' }
+              ],
+              en: [
+                { title: 'Offline-First Resilience & Sync Queue', desc: 'Guaranteed logging despite spotty Wi-Fi, transparent sync queue status, and local CSV backup export.' },
+                { title: 'Portioning & CF Engineering', desc: 'Instant calculation of Net Weight, Trim Loss, Yield (%), and Correction Factor to calibrate technical recipes.' },
+                { title: 'TRF/CMP Protocols & WhatsApp Receipts', desc: 'Mandatory transfer/order logs with handler accountability and auto-formatted WhatsApp messages synced to Google Sheets.' }
+              ]
+            },
+            consulting: {
+              pt: 'No foodservice, qualquer sistema que atrase a saída de uma caixa térmica ou exija treinamento complexo é abandonado na primeira sexta-feira cheia. Ao respeitar o canal que a equipe já usava (WhatsApp) como saída visual do protocolo enquanto estruturava os dados silenciosamente na planilha central, transformamos disciplina operacional em hábito natural.',
+              en: 'In foodservice, any tool that slows down a thermal box dispatch or requires heavy training gets abandoned on the first busy Friday night. By using the team\'s existing habit (WhatsApp) as the formatted receipt output while silently logging clean records to the central spreadsheet, operational discipline became second nature.'
+            },
+            results: {
+              pt: [
+                'Rastreabilidade total com protocolos únicos (TRF e CMP) e registro de responsáveis.',
+                'Cálculo automático de Rendimento Líquido, Apara e Fator de Correção (FC) para ficha técnica.',
+                'Operação resiliente (Offline-First com backup CSV) e padronização de compras por setor.'
+              ],
+              en: [
+                'Full traceability with unique protocols (TRF and CMP) and handler accountability.',
+                'Automatic calculation of Net Yield, Trim Loss, and Correction Factor (CF) for recipes.',
+                'Resilient operation (Offline-First with CSV backup) and standardized sector purchasing.'
+              ]
+            }
+          }
+        }
+      ];
+
+      const state = {
+        lang: 'pt',
+        isMobileMenuOpen: false,
+        selectedProjectId: null,
+        modalTab: null,
+        scenario: 'realista',
+        quizChoice: 'B',
+        copiedFlag: null
+      };
+
+      function renderTabButtons(tabs, activeTab, interactive, activeClasses, inactiveClasses) {
+        return tabs
+          .map((t) => {
+            const isActive = t.id === activeTab;
+            return `
+              <button
+                type="button"
+                data-preview-tab="${t.id}"
+                class="flex items-center gap-1 px-2 py-1 rounded-md text-[9px] sm:text-[10px] font-bold transition-all ${
+                  isActive ? activeClasses : inactiveClasses
+                } ${interactive ? 'cursor-pointer' : 'pointer-events-none'}"
+              >
+                ${t.icon}
+                <span class="truncate">${escapeHtml(t.label)}</span>
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      function renderPreview(type, activeTab, interactive, lang) {
+        const wrapperCls = interactive
+          ? 'rounded-2xl shadow-inner p-3 sm:p-5'
+          : 'p-3';
+
+        if (type === 'editorial') {
+          const tabs = [
+            { id: 'estudio', label: lang === 'pt' ? 'Estúdio' : 'Studio', icon: ICONS.layout('w-3 h-3') },
+            { id: 'planner', label: 'Planner', icon: ICONS.calendar('w-3 h-3') },
+            { id: 'playbook', label: lang === 'pt' ? 'Playbook IA' : 'AI Playbook', icon: ICONS.messageSquare('w-3 h-3') }
+          ];
+          const copied = state.copiedFlag === 'playbook';
+
+          let bodyHtml = '';
+          if (activeTab === 'estudio') {
+            bodyHtml = `
+              <div class="grid grid-cols-3 gap-2 text-[9px]">
+                <div class="bg-white border border-[#EDE3DA] rounded-xl p-2 space-y-1.5">
+                  <div class="text-[8px] font-bold uppercase text-[#9B5E6B]">${lang === 'pt' ? '1. Controles' : '1. Controls'}</div>
+                  <div class="flex items-center gap-1">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#D8A7B1]"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#9FB3A4]"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#E6D5C3]"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#3D3532]"></span>
+                  </div>
+                  <div class="text-[8px] text-[#7D716C] leading-tight">
+                    ${lang === 'pt' ? '9 layouts • 6 acabamentos • <canvas>' : '9 layouts • 6 finishes • <canvas>'}
+                  </div>
+                </div>
+                <div class="bg-[#F5ECF0] border border-dashed border-[#C996A2] rounded-xl p-2 flex flex-col items-center justify-center text-center">
+                  <span class="text-[#9B5E6B] mb-0.5">${ICONS.image('w-3.5 h-3.5')}</span>
+                  <div class="text-[8px] font-bold text-[#6E454E]">${lang === 'pt' ? 'Espaço p/ Print' : 'Screenshot Slot'}</div>
+                  <div class="text-[7px] text-[#8E6A72]">Arte 1080×1350</div>
+                </div>
+                <div class="bg-white border border-[#EDE3DA] rounded-xl p-2 space-y-1.5">
+                  <div class="text-[8px] font-bold uppercase text-[#5E7A65]">${lang === 'pt' ? '3. Exportar' : '3. Export'}</div>
+                  <div class="bg-[#EBF1EC] border border-[#CFE0D2] text-[#3F5E47] rounded-md px-1.5 py-0.5 text-[7px] font-bold truncate">
+                    ✓ contenteditable
+                  </div>
+                  <div class="text-[8px] text-[#7D716C] leading-tight">
+                    ${lang === 'pt' ? 'Fotos por lâmina • PNG alta res.' : 'Per-slide photos • HD PNG'}
+                  </div>
+                </div>
+              </div>
+            `;
+          } else if (activeTab === 'planner') {
+            const slots = [
+              { day: lang === 'pt' ? 'SEG' : 'MON', label: lang === 'pt' ? 'Carrossel' : 'Carousel', bg: 'bg-[#F5ECF0] border-[#E0C7CE]' },
+              { day: lang === 'pt' ? 'QUA' : 'WED', label: lang === 'pt' ? 'Reflexão' : 'Insight', bg: 'bg-[#EBF1EC] border-[#CFE0D2]' },
+              { day: lang === 'pt' ? 'SEX' : 'FRI', label: lang === 'pt' ? 'Print / Slot' : 'Photo Slot', bg: 'bg-[#FAF6F2] border-dashed border-[#C9B7A7]' },
+              { day: lang === 'pt' ? 'DOM' : 'SUN', label: lang === 'pt' ? 'Acolhimento' : 'Care Note', bg: 'bg-[#F5ECE2] border-[#E3D1BD]' }
+            ];
+            bodyHtml = `
+              <div class="bg-white border border-[#EDE3DA] rounded-xl p-2.5 space-y-1.5 text-[9px]">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-[#3D3532] text-[10px]">
+                    ${lang === 'pt' ? 'Planner Visual do Mês (LocalStorage)' : 'Monthly Visual Planner (LocalStorage)'}
+                  </span>
+                  <span class="inline-flex items-center gap-1 bg-[#EBF1EC] text-[#3F5E47] border border-[#CFE0D2] px-2 py-0.5 rounded-md font-bold text-[8px]">
+                    ${ICONS.fileSpreadsheet('w-2.5 h-2.5')} CSV • Meta Suite
+                  </span>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  ${slots
+                    .map(
+                      (s) => `
+                    <div class="${s.bg} border rounded-lg p-1.5 text-center">
+                      <div class="text-[7px] font-bold text-[#7D716C]">${s.day}</div>
+                      <div class="text-[8px] font-semibold text-[#3D3532] mt-0.5 truncate">${s.label}</div>
+                    </div>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `;
+          } else {
+            bodyHtml = `
+              <div class="bg-white border border-[#EDE3DA] rounded-xl p-2.5 space-y-1.5 text-[9px]">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-[#3D3532] text-[10px]">
+                    ${lang === 'pt' ? 'Playbook de IA • Roteiro em 4 Passos' : 'AI Playbook • 4-Step Guide'}
+                  </span>
+                  <span class="bg-[#FDF1F2] text-[#9B5E6B] border border-[#EBCAD0] px-2 py-0.5 rounded-md font-bold text-[8px]">
+                    ${lang === 'pt' ? 'Sigilo / LGPD' : 'Privacy / LGPD'}
+                  </span>
+                </div>
+                <div class="bg-[#FAF6F2] border border-[#E8DDD4] rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
+                  <span class="text-[8px] text-[#5C514C] truncate">
+                    ${
+                      lang === 'pt'
+                        ? 'Prompt editável: lembrete acolhedor de confirmação / reembolso no WhatsApp Business...'
+                        : 'Editable prompt: warm appointment confirmation & reimbursement note for WhatsApp...'
+                    }
+                  </span>
+                  <button
+                    type="button"
+                    data-copy-demo="playbook"
+                    class="inline-flex items-center gap-1 bg-[#D8A7B1] text-white px-2 py-0.5 rounded-md font-bold text-[7px] shrink-0 ${interactive ? 'cursor-pointer' : 'pointer-events-none'}"
+                  >
+                    ${copied ? ICONS.check('w-2.5 h-2.5') : ICONS.copy('w-2.5 h-2.5')}
+                    <span>${copied ? (lang === 'pt' ? 'Copiado!' : 'Copied!') : (lang === 'pt' ? 'Copiar' : 'Copy')}</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="w-full h-full bg-[#FAF6F2] text-[#3D3532] flex flex-col justify-between select-none overflow-hidden ${wrapperCls} ${interactive ? 'border border-[#E8DDD4]' : ''}">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-[#EDE3DA] rounded-xl px-3 py-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-lg bg-[#D8A7B1]/25 border border-[#D8A7B1]/50 text-[#9B5E6B] flex items-center justify-center font-bold text-xs">E</div>
+                    <div>
+                      <div class="text-[11px] sm:text-xs font-bold leading-tight text-[#3D3532]">
+                        ${lang === 'pt' ? 'Estúdio Editorial & IA' : 'Editorial Studio & AI'}
+                      </div>
+                      <div class="text-[8px] text-[#7D716C]">
+                        ${lang === 'pt' ? 'Offline-first • Arquivo único (.html)' : 'Offline-first • Single-file (.html)'}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 bg-[#FAF6F2] p-0.5 rounded-lg border border-[#EDE3DA]">
+                    ${renderTabButtons(tabs, activeTab, interactive, 'bg-[#D8A7B1] text-white', 'text-[#7D716C] hover:text-[#3D3532]')}
+                  </div>
+                </div>
+                ${bodyHtml}
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[9px] text-[#7D716C]">
+                <span class="inline-flex items-center gap-1 bg-[#3D3532] text-[#FAF6F2] px-2.5 py-0.5 rounded-full font-semibold">
+                  ${ICONS.checkCircle('w-2.5 h-2.5 text-[#D8A7B1]')}
+                  ${lang === 'pt' ? 'R$ 0/mês • 100% Local' : '$0/mo • 100% Local'}
+                </span>
+                ${interactive ? `<span>${lang === 'pt' ? 'Pronto para receber os prints reais' : 'Ready for live screenshots'}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        if (type === 'control-tower') {
+          const tabs = [
+            { id: 'dashboard', label: 'KPIs & Backlog', icon: ICONS.layers('w-3 h-3') },
+            { id: 'planning', label: 'Seg: Planning', icon: ICONS.target('w-3 h-3') },
+            { id: 'feedback', label: 'Sex: Feedback', icon: ICONS.messageSquare('w-3 h-3') }
+          ];
+          const copied = state.copiedFlag === 'tiflux';
+
+          let bodyHtml = '';
+          if (activeTab === 'dashboard') {
+            bodyHtml = `
+              <div class="space-y-2">
+                <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+                  <div class="bg-white border border-slate-200/80 rounded-xl p-2">
+                    <div class="text-[8px] font-bold text-slate-400 uppercase truncate">WIP Ativo</div>
+                    <div class="text-base sm:text-xl font-black text-slate-900 leading-tight mt-0.5">12</div>
+                  </div>
+                  <div class="bg-white border border-slate-200/80 rounded-xl p-2">
+                    <div class="text-[8px] font-bold text-slate-400 uppercase truncate">Fluidez</div>
+                    <div class="text-base sm:text-xl font-black text-emerald-500 leading-tight mt-0.5">50%</div>
+                  </div>
+                  <div class="bg-white border border-slate-200/80 rounded-xl p-2">
+                    <div class="text-[8px] font-bold text-slate-400 uppercase truncate">Em Aberto</div>
+                    <div class="text-base sm:text-xl font-black text-orange-500 leading-tight mt-0.5">10</div>
+                  </div>
+                  <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-2">
+                    <div class="text-[8px] font-bold text-rose-500 uppercase truncate">Bloqueados</div>
+                    <div class="text-base sm:text-xl font-black text-rose-600 leading-tight mt-0.5">6</div>
+                  </div>
+                </div>
+                <div class="bg-white border border-slate-200/80 rounded-xl p-2.5">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] sm:text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                      <span class="w-1 h-3 bg-teal-500 rounded-full inline-block"></span>
+                      Sprint Backlog (Ativos)
+                    </span>
+                    <span class="text-[8px] font-bold text-slate-400 uppercase">Status Kanban</span>
+                  </div>
+                  <div class="space-y-1.5 text-[10px]">
+                    <div class="flex items-center justify-between bg-slate-50 border border-slate-100 rounded-lg px-2 py-1">
+                      <div class="truncate pr-2">
+                        <span class="font-bold text-slate-800">Bistrô Villa Toscana</span>
+                        <span class="text-[8px] text-slate-400 ml-1.5">AGE: 18 DIAS • Pedro</span>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="text-[8px] font-bold bg-rose-100 text-rose-600 px-1.5 py-0.5 rounded-full">BLOCKED</span>
+                        <span class="text-[9px] font-bold text-teal-600">72%</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between bg-slate-50 border border-slate-100 rounded-lg px-2 py-1">
+                      <div class="truncate pr-2">
+                        <span class="font-bold text-slate-800">Hamburgueria Brasa &amp; Malte</span>
+                        <span class="text-[8px] text-slate-400 ml-1.5">AGE: 6 DIAS • Pâmela</span>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="text-[8px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full">READY</span>
+                        <span class="text-[9px] font-bold text-teal-600">100%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          } else if (activeTab === 'planning') {
+            bodyHtml = `
+              <div class="bg-white border border-slate-200/80 rounded-xl p-3 space-y-2">
+                <div class="border-b border-slate-100 pb-1.5">
+                  <span class="text-[8px] font-bold bg-purple-50 text-purple-600 px-2 py-0.5 rounded-full uppercase">Scrum Rituais • Seg: Planning</span>
+                  <div class="text-xs font-extrabold text-slate-900 mt-1">
+                    Foco Atual: <span class="text-rose-600">6 projetos bloqueados</span> e <span class="text-orange-500">4 com +14 dias</span>
+                  </div>
+                </div>
+                <div class="space-y-1 text-[10px]">
+                  <div class="flex items-center justify-between bg-rose-50/40 border border-rose-100 rounded-lg px-2.5 py-1">
+                    <span class="font-bold text-slate-800">Pizzaria Forno D'Oro <span class="text-[8px] font-normal text-slate-400">• NICOLAS</span></span>
+                    <span class="text-[9px] font-bold bg-rose-100 text-rose-600 px-1.5 py-0.5 rounded-md">21d</span>
+                  </div>
+                  <div class="flex items-center justify-between bg-rose-50/40 border border-rose-100 rounded-lg px-2.5 py-1">
+                    <span class="font-bold text-slate-800">Bistrô Villa Toscana <span class="text-[8px] font-normal text-slate-400">• PEDRO</span></span>
+                    <span class="text-[9px] font-bold bg-rose-100 text-rose-600 px-1.5 py-0.5 rounded-md">18d</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          } else {
+            bodyHtml = `
+              <div class="bg-white border border-slate-200/80 rounded-xl p-3 space-y-2">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
+                  <span class="text-[8px] font-bold bg-purple-50 text-purple-600 px-2 py-0.5 rounded-full uppercase">Scrum Rituais • Sex: Feedback</span>
+                  <span class="text-[9px] font-bold text-teal-600 flex items-center gap-1">${ICONS.fileText('w-3 h-3')} Relatório IA</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 text-[9px]">
+                  <div class="bg-emerald-50/60 border border-emerald-200/70 rounded-lg p-2">
+                    <div class="font-bold text-emerald-700 mb-0.5">✓ O que funcionou</div>
+                    <div class="text-slate-600">Go-live Brasa &amp; Malte no prazo</div>
+                  </div>
+                  <div class="bg-amber-50/60 border border-amber-200/70 rounded-lg p-2">
+                    <div class="font-bold text-amber-700 mb-0.5">! A melhorar</div>
+                    <div class="text-slate-600">Validar rede antes da visita</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="w-full h-full bg-[#F8FAFC] text-slate-800 flex flex-col justify-between select-none overflow-hidden ${wrapperCls} ${interactive ? 'border border-slate-200' : ''}">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200/80 rounded-xl px-3 py-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-lg bg-slate-900 text-teal-400 flex items-center justify-center font-black text-[10px]">⌘</div>
+                    <div class="flex items-center gap-1.5 text-[9px] font-bold text-slate-500">
+                      <span class="bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/70">SQUAD: TODOS</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200/60">
+                    ${renderTabButtons(tabs, activeTab, interactive, 'bg-white text-slate-900 border border-slate-200/70', 'text-slate-500 hover:text-slate-800')}
+                  </div>
+                </div>
+                ${bodyHtml}
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[9px]">
+                <button
+                  type="button"
+                  data-copy-demo="tiflux"
+                  class="inline-flex items-center gap-1.5 bg-slate-900 text-white px-2.5 py-1 rounded-md font-bold ${interactive ? 'cursor-pointer' : 'pointer-events-none'}"
+                >
+                  ${copied ? ICONS.check('w-2.5 h-2.5 text-teal-400') : ICONS.copy('w-2.5 h-2.5 text-teal-400')}
+                  <span>${copied ? 'PAUTA COPIADA!' : 'COPIAR PAUTA PARA TIFLUX'}</span>
+                </button>
+                ${interactive ? `<span class="text-slate-400">${lang === 'pt' ? 'Alterne entre KPIs, Planning e Feedback' : 'Switch between KPIs, Planning & Feedback'}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        if (type === 'implantador') {
+          const tabs = [
+            { id: 'escopo', label: lang === 'pt' ? '1-3. Escopo & Laudo' : '1-3. Scope & Report', icon: ICONS.layers('w-3 h-3') },
+            { id: 'checklists', label: '5. Checklists', icon: ICONS.clipboardCheck('w-3 h-3') },
+            { id: 'relatorio', label: lang === 'pt' ? '6. Relatório IA' : '6. AI Log', icon: ICONS.fileText('w-3 h-3') }
+          ];
+
+          let bodyHtml = '';
+          if (activeTab === 'escopo') {
+            bodyHtml = `
+              <div class="space-y-2">
+                <div class="bg-[#111827] border border-slate-800 rounded-xl p-2.5">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] sm:text-xs font-bold text-white flex items-center gap-1.5">
+                      <span class="w-4 h-4 rounded-full bg-teal-500/20 text-teal-400 text-[9px] flex items-center justify-center font-black">1</span>
+                      Dados do Projeto &amp; Escopo
+                    </span>
+                    <span class="text-[8px] font-bold bg-teal-500/15 text-teal-300 border border-teal-500/30 px-2 py-0.5 rounded-full">TiFlux #107525</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5 text-[9px]">
+                    <div class="bg-[#0B1120] border border-teal-500/50 rounded-lg px-2 py-1 text-teal-300 font-bold truncate">✓ Solução Base</div>
+                    <div class="bg-[#0B1120] border border-teal-500/50 rounded-lg px-2 py-1 text-teal-300 font-bold truncate">✓ XMenu Delivery</div>
+                    <div class="bg-[#0B1120] border border-teal-500/50 rounded-lg px-2 py-1 text-teal-300 font-bold truncate">✓ XBot &amp; iFood</div>
+                  </div>
+                </div>
+                <div class="bg-[#111827] border border-slate-800 rounded-xl p-2.5">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] font-bold text-white flex items-center gap-1.5">
+                      <span class="w-4 h-4 rounded-full bg-sky-500/20 text-sky-400 text-[9px] flex items-center justify-center font-black">3</span>
+                      Laudo Técnico (Vistoria Inicial)
+                    </span>
+                    <span class="text-[8px] font-bold bg-sky-500 text-white px-2 py-0.5 rounded-md">Copiar Laudo</span>
+                  </div>
+                  <div class="bg-[#0B1120] border border-slate-800 rounded-lg px-2.5 py-1.5 font-mono text-[9px] text-slate-300 truncate">
+                    [✓] APROVADO • Servidor/Caixa, Rede IP Fixo &amp; TeamViewer validados
+                  </div>
+                </div>
+              </div>
+            `;
+          } else if (activeTab === 'checklists') {
+            bodyHtml = `
+              <div class="bg-[#111827] border border-slate-800 rounded-xl p-2.5 space-y-2">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-1">
+                  <span class="text-xs font-bold text-white">5. Checklists de Execução</span>
+                  <span class="text-xs font-black text-teal-400">75%</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 text-[9px]">
+                  <div class="bg-rose-950/30 border border-rose-500/30 rounded-lg px-2 py-1">
+                    <span class="font-bold text-rose-400 block">● FILTRO</span>
+                    <span class="text-slate-300">Contrato e Laudo OK</span>
+                  </div>
+                  <div class="bg-sky-950/30 border border-sky-500/30 rounded-lg px-2 py-1">
+                    <span class="font-bold text-sky-400 block">● INFRA</span>
+                    <span class="text-slate-300">SQL, Concentrador e PDVs</span>
+                  </div>
+                  <div class="bg-amber-950/30 border border-amber-500/30 rounded-lg px-2 py-1">
+                    <span class="font-bold text-amber-400 block">● CARDÁPIO &amp; TESTE</span>
+                    <span class="text-slate-300">Fiscal e Homologação</span>
+                  </div>
+                  <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-lg px-2 py-1">
+                    <span class="font-bold text-emerald-400 block">● GO-LIVE</span>
+                    <span class="text-slate-300">Treinamento &amp; Virada</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          } else {
+            bodyHtml = `
+              <div class="bg-[#111827] border border-slate-800 rounded-xl p-2.5 space-y-2">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-1">
+                  <span class="text-xs font-bold text-white">6. Relatório &amp; Evidências</span>
+                  <span class="text-[8px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full">ASSISTENTE INTELIGENTE</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-[9px]">
+                  <div class="bg-[#0B1120] border border-slate-800 rounded-lg p-2">
+                    <div class="text-slate-400 font-bold mb-0.5">Bruto / Chat WhatsApp</div>
+                    <div class="text-slate-500 truncate">"Instalei SQL, configurei 2 caixas..."</div>
+                  </div>
+                  <div class="bg-[#0B1120] border border-purple-500/40 rounded-lg p-2">
+                    <div class="text-purple-300 font-bold mb-0.5">Final (Estruturado)</div>
+                    <div class="text-slate-300 truncate">✓ Infraestrutura e PDVs concluídos.</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="w-full h-full bg-[#0B1120] text-slate-100 flex flex-col justify-between select-none overflow-hidden ${wrapperCls} ${interactive ? 'border border-slate-800' : ''}">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-[#111827] border border-slate-800 rounded-xl px-3 py-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-lg bg-teal-500/20 border border-teal-500/40 text-teal-400 flex items-center justify-center">
+                      ${ICONS.rocket('w-3.5 h-3.5')}
+                    </div>
+                    <div>
+                      <div class="text-[11px] sm:text-xs font-extrabold leading-tight text-white">Portal do Implantador</div>
+                      <div class="text-[9px] text-slate-400">XMenu • Gestão de Implantações</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 bg-[#0B1120] p-0.5 rounded-lg border border-slate-800">
+                    ${renderTabButtons(tabs, activeTab, interactive, 'bg-teal-500 text-slate-950', 'text-slate-400 hover:text-white')}
+                  </div>
+                </div>
+                ${bodyHtml}
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[9px]">
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-emerald-500 text-slate-950 px-2 py-0.5 rounded-md font-bold">Anunciar Cliente</span>
+                  <span class="bg-orange-500 text-white px-2 py-0.5 rounded-md font-bold">Sincronizar TiFlux</span>
+                </div>
+                ${interactive ? `<span class="text-slate-400">${lang === 'pt' ? 'Alterne entre as etapas acima' : 'Switch between steps above'}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        if (type === 'academia') {
+          const tabs = [
+            { id: 'trilhas', label: lang === 'pt' ? 'Trilhas (5)' : 'Tracks (5)', icon: ICONS.bookOpen('w-3 h-3') },
+            { id: 'quiz', label: lang === 'pt' ? 'Aula & Quiz' : 'Lesson & Quiz', icon: ICONS.award('w-3 h-3') },
+            { id: 'busca', label: lang === 'pt' ? 'Busca Rápida' : 'Quick Search', icon: ICONS.search('w-3 h-3') }
+          ];
+
+          let bodyHtml = '';
+          if (activeTab === 'trilhas') {
+            bodyHtml = `
+              <div class="grid grid-cols-2 gap-2 text-[9px]">
+                <div class="bg-white border border-slate-200/80 rounded-xl p-2.5 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-[7px] font-extrabold bg-rose-50 text-rose-600 px-1.5 py-0.5 rounded-full">AVANÇADO</span>
+                      <span class="text-[8px] text-slate-400 font-semibold">15H • 11 AULAS</span>
+                    </div>
+                    <div class="font-extrabold text-slate-900 text-[10px] sm:text-[11px] leading-snug">Implantação: O Guia Definitivo</div>
+                    <div class="text-[8px] text-slate-500 mt-0.5 truncate">10 módulos até o encerramento no TiFlux.</div>
+                  </div>
+                  <div class="mt-2">
+                    <div class="flex justify-between text-[7px] font-bold text-slate-400 mb-0.5">
+                      <span>PROGRESSO</span>
+                      <span class="text-cyan-600">9%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="w-[18%] h-full bg-cyan-500 rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="bg-white border border-slate-200/80 rounded-xl p-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[7px] font-extrabold bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded-full">INICIANTE</span>
+                      <span class="text-[8px] text-slate-400">4H • 2 AULAS</span>
+                    </div>
+                    <div class="font-bold text-slate-800 text-[10px] mt-0.5 truncate">Operação de PDV (Frente de Caixa)</div>
+                  </div>
+                  <div class="bg-white border border-slate-200/80 rounded-xl p-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[7px] font-extrabold bg-amber-50 text-amber-600 px-1.5 py-0.5 rounded-full">INTERMEDIÁRIO</span>
+                      <span class="text-[8px] text-slate-400">6H • 2 AULAS</span>
+                    </div>
+                    <div class="font-bold text-slate-800 text-[10px] mt-0.5 truncate">Mestre dos Cadastros &amp; Estoque</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          } else if (activeTab === 'quiz') {
+            const isB = state.quizChoice === 'B';
+            bodyHtml = `
+              <div class="bg-white border border-slate-200/80 rounded-xl p-2.5 space-y-1.5 text-[9px]">
+                <div class="flex items-center justify-between">
+                  <span class="text-[8px] font-extrabold text-cyan-600 uppercase">Verificação de Compreensão • 1/1</span>
+                  <span class="inline-flex items-center gap-1 text-[8px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
+                    ${ICONS.play('w-2.5 h-2.5')} Fallback Drive Mobile
+                  </span>
+                </div>
+                <div class="font-bold text-slate-900 text-[10px]">
+                  Onde verificar as licenças ativas (AC, X MKT, iFood) antes do contato inicial?
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  <button
+                    type="button"
+                    data-quiz-option="B"
+                    class="text-left px-2.5 py-1.5 rounded-lg border font-bold flex items-center gap-1.5 transition-all ${
+                      isB ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-600'
+                    } ${interactive ? 'cursor-pointer' : 'pointer-events-none'}"
+                  >
+                    <span class="w-4 h-4 rounded-md bg-emerald-500 text-white flex items-center justify-center text-[8px] shrink-0">B</span>
+                    <span class="truncate">Site administrativo (ADM Master)</span>
+                  </button>
+                  <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg px-2.5 py-1 text-[8px] text-emerald-800 flex items-center">
+                    ✓ Perfeito! Painel central de licenças validado (100%).
+                  </div>
+                </div>
+              </div>
+            `;
+          } else {
+            bodyHtml = `
+              <div class="bg-white border border-slate-200/80 rounded-xl p-2.5 space-y-1.5 text-[9px]">
+                <div class="flex items-center justify-between bg-slate-50 border border-cyan-300 rounded-lg px-2.5 py-1">
+                  <span class="flex items-center gap-1.5 font-bold text-slate-800">${ICONS.search('w-3 h-3 text-cyan-600')} estoque</span>
+                  <span class="text-[8px] font-bold text-cyan-700">6 aulas indexadas</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-1.5">
+                    <div class="text-[7px] font-bold text-cyan-600 uppercase">3. Entrada de Estoque</div>
+                    <div class="font-bold text-slate-800 truncate">Notas Fiscais (XML) e Manuais</div>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-1.5">
+                    <div class="text-[7px] font-bold text-cyan-600 uppercase">4. Correspondência</div>
+                    <div class="font-bold text-slate-800 truncate">Divergências e Duplicidades</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="w-full h-full bg-[#F8FAFC] text-slate-800 flex flex-col justify-between select-none overflow-hidden ${wrapperCls} ${interactive ? 'border border-slate-200' : ''}">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200/80 rounded-xl px-3 py-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-lg bg-cyan-500 text-white flex items-center justify-center font-black text-xs">X</div>
+                    <div>
+                      <div class="text-[11px] sm:text-xs font-extrabold leading-tight text-slate-900">Academia de Implantação</div>
+                      <div class="text-[8px] text-slate-400">Intranet Corporativa • Google Workspace SSO</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200/70">
+                    ${renderTabButtons(tabs, activeTab, interactive, 'bg-cyan-500 text-white', 'text-slate-500 hover:text-slate-800')}
+                  </div>
+                </div>
+                ${bodyHtml}
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[9px]">
+                <span class="inline-flex items-center gap-1 bg-cyan-500/15 text-cyan-800 border border-cyan-500/30 px-2 py-0.5 rounded-md font-bold">
+                  ${ICONS.checkCircle('w-2.5 h-2.5 text-cyan-600')} Salvar Progresso e Avançar
+                </span>
+                ${interactive ? `<span class="text-slate-400">${lang === 'pt' ? 'Explore trilhas, quiz e busca acima' : 'Explore tracks, quiz & search above'}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        if (type === 'handoff') {
+          const tabs = [
+            { id: 'wizard', label: lang === 'pt' ? '1-3. Cadastro' : '1-3. Intake', icon: ICONS.store('w-3 h-3') },
+            { id: 'escopos', label: lang === 'pt' ? '4-5. Escopos' : '4-5. Scopes', icon: ICONS.layers('w-3 h-3') },
+            { id: 'chamados', label: lang === 'pt' ? 'Chamados' : 'Tickets', icon: ICONS.clipboardCheck('w-3 h-3') }
+          ];
+
+          let bodyHtml = '';
+          if (activeTab === 'wizard') {
+            bodyHtml = `
+              <div class="space-y-2">
+                <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-2.5">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] font-black italic text-white uppercase">Registo de Handoff • Etapa 1 a 3 de 5</span>
+                    <div class="flex items-center gap-1">
+                      <span class="w-3 h-1 rounded-full bg-cyan-400"></span>
+                      <span class="w-3 h-1 rounded-full bg-cyan-400"></span>
+                      <span class="w-3 h-1 rounded-full bg-cyan-400"></span>
+                      <span class="w-3 h-1 rounded-full bg-slate-700"></span>
+                      <span class="w-3 h-1 rounded-full bg-slate-700"></span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-4 gap-1.5 text-[8px] font-bold text-center">
+                    <div class="bg-[#090E1A] border border-cyan-400/70 text-cyan-300 rounded-lg py-1.5">RESTAURANTE</div>
+                    <div class="bg-[#090E1A] border border-slate-800 text-slate-400 rounded-lg py-1.5">BURGUER</div>
+                    <div class="bg-[#090E1A] border border-slate-800 text-slate-400 rounded-lg py-1.5">PIZZARIA</div>
+                    <div class="bg-[#090E1A] border border-slate-800 text-slate-400 rounded-lg py-1.5">BAR</div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 text-[9px]">
+                  <div class="bg-[#0F172A] border border-cyan-500/40 rounded-lg px-2.5 py-1.5">
+                    <span class="block text-[7px] font-bold text-slate-400 uppercase">CNPJ / CPF</span>
+                    <span class="font-mono font-bold text-white">76.308.367/0001-39</span>
+                  </div>
+                  <div class="bg-[#0F172A] border border-slate-800 rounded-lg px-2.5 py-1.5">
+                    <span class="block text-[7px] font-bold text-slate-400 uppercase">Cidade • Gestor</span>
+                    <span class="font-bold text-slate-200 truncate block">Ribeirão Preto • Felipe V.</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          } else if (activeTab === 'escopos') {
+            bodyHtml = `
+              <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-2.5 space-y-2 text-[9px]">
+                <div class="flex items-center justify-between">
+                  <span class="font-black italic text-white uppercase text-[10px]">Escopos &amp; Vínculo TiFlux (Etapa 4-5)</span>
+                  <span class="inline-flex items-center gap-1 bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded-md font-mono font-bold text-[8px]">
+                    ${ICONS.calendar('w-2.5 h-2.5')} ID #254863 • 16/12/2026
+                  </span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-[8px]">
+                  <div class="bg-[#090E1A] border border-cyan-400/50 rounded-lg px-2 py-1 text-cyan-300 font-bold truncate">✓ Solução Base</div>
+                  <div class="bg-[#090E1A] border border-cyan-400/50 rounded-lg px-2 py-1 text-cyan-300 font-bold truncate">✓ Delivery &amp; iFood</div>
+                  <div class="bg-[#090E1A] border border-cyan-400/50 rounded-lg px-2 py-1 text-cyan-300 font-bold truncate">✓ XBot &amp; POS</div>
+                </div>
+                <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2.5 py-1 text-[8px] font-bold text-emerald-300 flex items-center gap-1">
+                  ${ICONS.check('w-3 h-3')} Pedido enviado automaticamente para a fila de Implantação
+                </div>
+              </div>
+            `;
+          } else {
+            bodyHtml = `
+              <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-2.5 space-y-2 text-[9px]">
+                <div class="flex items-center justify-between">
+                  <span class="font-black italic text-white uppercase text-[10px]">Meus Chamados (Tracking)</span>
+                  <span class="inline-flex items-center gap-1 text-[8px] font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-2 py-0.5 rounded-md">
+                    ${ICONS.refreshCw('w-2.5 h-2.5')} Sincronizar
+                  </span>
+                </div>
+                <div class="bg-[#090E1A] border border-slate-800 rounded-lg px-3 py-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center">
+                      ${ICONS.store('w-3.5 h-3.5')}
+                    </div>
+                    <div>
+                      <div class="font-bold text-white text-[10px]">Restaurante Bella Vista</div>
+                      <div class="text-[8px] text-slate-400">RIBEIRÃO PRETO • ID TIFLUX #254863</div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[7px] font-bold text-slate-400 uppercase">Status</div>
+                    <div class="text-[9px] font-extrabold text-cyan-400">Novo</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="w-full h-full bg-[#090E1A] text-slate-100 flex flex-col justify-between select-none overflow-hidden ${wrapperCls} ${interactive ? 'border border-slate-800' : ''}">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-[#0F172A] border border-slate-800/90 rounded-xl px-3 py-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-lg bg-cyan-400 text-slate-950 flex items-center justify-center font-black italic text-xs">X</div>
+                    <div>
+                      <div class="text-[11px] sm:text-xs font-black italic leading-tight text-white uppercase">Portal Comercial</div>
+                      <div class="text-[8px] font-bold tracking-wider text-slate-400 uppercase">Handoff • Vendas → Implantação</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 bg-[#090E1A] p-0.5 rounded-lg border border-slate-800">
+                    ${renderTabButtons(tabs, activeTab, interactive, 'bg-cyan-400 text-slate-950', 'text-slate-400 hover:text-white')}
+                  </div>
+                </div>
+                ${bodyHtml}
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[9px]">
+                <span class="inline-flex items-center gap-1 bg-cyan-400 text-slate-950 px-2.5 py-0.5 rounded-md font-extrabold">
+                  ${ICONS.check('w-2.5 h-2.5')} Criar Chamado
+                </span>
+                ${interactive ? `<span class="text-slate-400">${lang === 'pt' ? 'Alterne entre Cadastro, Escopos e Chamados acima' : 'Switch between Intake, Scopes & Tickets above'}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        // Default: rabico
+        const tabs = [
+          { id: 'transf', label: lang === 'pt' ? 'Transf.' : 'Transfers', icon: ICONS.arrowLeftRight('w-3 h-3') },
+          { id: 'porcoes', label: lang === 'pt' ? 'Porções' : 'Portions', icon: ICONS.utensils('w-3 h-3') },
+          { id: 'compras', label: lang === 'pt' ? 'Compras' : 'Purchasing', icon: ICONS.shoppingCart('w-3 h-3') },
+          { id: 'historico', label: lang === 'pt' ? 'Histórico' : 'History', icon: ICONS.history('w-3 h-3') }
+        ];
+
+        let bodyHtml = '';
+        if (activeTab === 'transf') {
+          bodyHtml = `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between border-b border-[#F2E9D8] pb-1.5">
+                <div>
+                  <div class="text-xs font-extrabold text-[#4A2C11]">Guia de Transferência</div>
+                  <div class="text-[9px] text-[#8C6D4F]">Nada sai da unidade sem registro e protocolo</div>
+                </div>
+                <span class="text-[9px] font-bold bg-[#FDE8E4] text-[#B94A3E] px-2 py-0.5 rounded-md">Obrigatório</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[10px]">
+                <div class="bg-[#FAF5E8] border border-[#E6DCC6] rounded-lg px-2 py-1.5">
+                  <span class="block text-[8px] text-[#8C6D4F]">Unidade Origem</span>
+                  <span class="font-bold">Rabicó Botânico</span>
+                </div>
+                <div class="bg-[#FAF5E8] border border-[#E6DCC6] rounded-lg px-2 py-1.5">
+                  <span class="block text-[8px] text-[#8C6D4F]">Unidade Destino</span>
+                  <span class="font-bold">Rabicó Procópio</span>
+                </div>
+              </div>
+              <div class="bg-[#FDF8EC] border border-[#F0DFB8] rounded-lg px-2.5 py-1.5 flex items-center justify-between text-[10px]">
+                <span class="font-semibold">Picanha Porcionada • 12.5 kg</span>
+                <span class="text-[9px] font-bold text-[#2D5A3C] flex items-center gap-1">${ICONS.messageSquare('w-3 h-3')} WhatsApp + Planilha</span>
+              </div>
+            </div>
+          `;
+        } else if (activeTab === 'porcoes') {
+          bodyHtml = `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between border-b border-[#F2E9D8] pb-1.5">
+                <div>
+                  <div class="text-xs font-extrabold text-[#4A2C11]">Controle de Porcionamento</div>
+                  <div class="text-[9px] text-[#8C6D4F]">Apuração de rendimento e base para ficha técnica</div>
+                </div>
+                <span class="text-[9px] font-bold bg-[#E8F3EC] text-[#2D5A3C] px-2 py-0.5 rounded-md">Produção</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[10px]">
+                <div class="bg-[#FAF5E8] border border-[#E6DCC6] rounded-lg p-1.5">
+                  <span class="block text-[8px] text-[#8C6D4F]">Bruto / Líquido</span>
+                  <span class="font-bold">10.5kg → 8.4kg</span>
+                </div>
+                <div class="bg-[#FAF5E8] border border-[#E6DCC6] rounded-lg p-1.5">
+                  <span class="block text-[8px] text-[#8C6D4F]">Porções (200g)</span>
+                  <span class="font-bold">42 un.</span>
+                </div>
+                <div class="bg-[#FDF0D5] border border-[#E8C88B] rounded-lg p-1.5">
+                  <span class="block text-[8px] text-[#8C6D4F]">Rendimento / FC</span>
+                  <span class="font-extrabold text-[#9A5B13]">80% • FC 1.25</span>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (activeTab === 'compras') {
+          bodyHtml = `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between border-b border-[#F2E9D8] pb-1.5">
+                <div>
+                  <div class="text-xs font-extrabold text-[#4A2C11]">Fechamento de Compras</div>
+                  <div class="text-[9px] text-[#8C6D4F]">Parser por setor (Cozinha, Bar, Limpeza)</div>
+                </div>
+                <span class="text-[9px] font-bold bg-[#FDF0D5] text-[#9A5B13] px-2 py-0.5 rounded-md">CMP-1612</span>
+              </div>
+              <div class="bg-[#E8F3EC] border border-[#C6E0CF] rounded-lg p-2 text-[9px] font-mono text-[#1E462B] space-y-0.5">
+                <div class="font-bold">*LISTA DE COMPRAS &amp; REPOSIÇÃO • RABICÓ*</div>
+                <div>Unidade: Rabicó Botânico • Cozinha + Bar + Limpeza (21 itens)</div>
+              </div>
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between border-b border-[#F2E9D8] pb-1">
+                <div class="text-xs font-extrabold text-[#4A2C11]">Registros &amp; Backup Local</div>
+                <span class="text-[9px] font-bold bg-[#E8F3EC] text-[#2D5A3C] px-2 py-0.5 rounded-md">Exportar CSV</span>
+              </div>
+              <div class="flex items-center justify-between bg-[#FFF9EB] border border-[#F0DFB8] rounded-lg px-2.5 py-1 text-[10px]">
+                <span class="font-bold text-[#B94A3E]">TRF-1612-1139 • Botânico → Procópio</span>
+                <span class="text-[9px] font-bold text-[#2D5A3C]">☁ Planilha</span>
+              </div>
+              <div class="flex items-center justify-between bg-[#FFF9EB] border border-[#F0DFB8] rounded-lg px-2.5 py-1 text-[10px]">
+                <span class="font-bold text-[#9A5B13]">CMP-1612-1135 • Compras (21 itens)</span>
+                <span class="text-[9px] font-bold text-[#2D5A3C]">☁ Planilha</span>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="w-full h-full bg-[#FAF5E8] text-[#4A2C11] flex flex-col justify-between select-none overflow-hidden ${wrapperCls} ${interactive ? 'border border-[#E6DCC6]' : ''}">
+            <div>
+              <div class="flex items-center justify-between bg-[#FFFDF9] border border-[#EDE3CE] rounded-xl px-3 py-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <div class="w-6 h-6 rounded-lg bg-[#4A2C11] text-[#F5C26B] flex items-center justify-center font-extrabold text-[10px]">R</div>
+                  <div>
+                    <div class="text-[11px] sm:text-xs font-extrabold leading-tight text-[#4A2C11]">Rabicó • Controle Operacional</div>
+                    <div class="flex items-center gap-1 text-[9px] text-[#7A5C3E]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+                      <span>Online • Fila: 0</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 text-[9px] font-bold text-[#2D5A3C] bg-[#E8F3EC] px-2 py-0.5 rounded-md border border-[#C6E0CF]">
+                  ${ICONS.fileSpreadsheet('w-3 h-3')}
+                  <span>Sync OK</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-4 gap-1 bg-[#FFFDF9] p-1 rounded-xl border border-[#EDE3CE] mb-2">
+                ${renderTabButtons(tabs, activeTab, interactive, 'bg-[#FDF0D5] text-[#4A2C11] border border-[#E8C88B]', 'text-[#8C6D4F] hover:text-[#4A2C11]')}
+              </div>
+              <div class="bg-[#FFFDF9] border border-[#EDE3CE] rounded-xl p-2.5">
+                ${bodyHtml}
+              </div>
+            </div>
+            <div class="mt-2 flex items-center justify-between text-[9px] text-[#7A5C3E]">
+              <span class="inline-flex items-center gap-1 bg-[#4A2C11] text-white px-2.5 py-0.5 rounded-full font-semibold">
+                ${ICONS.checkCircle('w-2.5 h-2.5 text-[#F5C26B]')}
+                Tudo sincronizado! Fila vazia.
+              </span>
+              ${interactive ? `<span>${lang === 'pt' ? 'Clique nas abas acima para explorar' : 'Click the tabs above to explore'}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderProjectsGrid() {
+        const container = document.getElementById('projects-grid');
+        if (!container) return;
+        const lang = state.lang;
+        const dict = UI[lang].projects;
+
+        container.innerHTML = PROJECTS.map((project) => {
+          const tagsHtml = project.tags[lang]
+            .map(
+              (tag) =>
+                `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] md:text-xs font-semibold ${project.colorTheme} border">${escapeHtml(tag)}</span>`
+            )
+            .join('');
+
+          const highlightHtml = project.cardHighlight
+            ? `
+              <div class="mb-4 px-3 py-2 rounded-xl bg-[#0D1011] border border-[#98E8C1]/20 flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 shrink-0">${escapeHtml(UI[lang].modal.cardProjectionLabel)}</span>
+                <span class="text-xs font-bold text-[#98E8C1] truncate">${escapeHtml(project.cardHighlight[lang])}</span>
+              </div>
+            `
+            : '';
+
+          return `
+            <article
+              role="button"
+              tabindex="0"
+              data-open-project="${project.id}"
+              class="group bg-[#15191A] border border-white/[0.08] md:hover:border-[#98E8C1]/45 rounded-[1.75rem] overflow-hidden shadow-lg transition-all duration-300 md:hover:-translate-y-1 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#98E8C1]/60"
+            >
+              <!-- Área de Prévia Visual -->
+              <div class="relative h-56 sm:h-60 overflow-hidden border-b border-white/[0.07]">
+                <div class="w-full h-full transform transition-transform duration-700 md:group-hover:scale-[1.02]">
+                  ${renderPreview(project.previewType, project.defaultTab, false, lang)}
+                </div>
+                <div class="absolute top-3 left-3 bg-[#0D1011]/90 backdrop-blur-md rounded-xl shadow-lg pointer-events-none">
+                  <div class="${project.colorTheme} text-[11px] font-bold px-2.5 py-1 rounded-xl flex items-center gap-1.5 border">
+                    ${ICONS[project.iconKey]('w-3.5 h-3.5')}
+                    <span>${escapeHtml(project.category[lang])}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Corpo do Card -->
+              <div class="p-5 md:p-7 flex-1 flex flex-col">
+                <h3 class="text-xl md:text-2xl font-bold text-white tracking-tight mb-2.5 group-hover:text-[#98E8C1] transition-colors">
+                  ${escapeHtml(project.title[lang])}
+                </h3>
+                <p class="text-zinc-400 mb-5 flex-1 text-sm md:text-base leading-relaxed font-normal justify-prose">
+                  ${escapeHtml(project.description[lang])}
+                </p>
+
+                ${highlightHtml}
+
+                <div class="flex flex-wrap gap-2 mb-6">
+                  ${tagsHtml}
+                </div>
+
+                <div class="mt-auto">
+                  <span class="inline-flex items-center text-sm font-bold text-white border-b-2 border-transparent md:group-hover:border-[#98E8C1] pb-1 transition-colors">
+                    <span>${escapeHtml(dict.exploreBtn)}</span>
+                    <span class="ml-2 text-[#98E8C1] transform transition-transform duration-300 md:group-hover:translate-x-1.5">
+                      ${ICONS.arrowRight('w-4 h-4')}
+                    </span>
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderModalPreviewOnly() {
+        const slot = document.getElementById('modal-preview-slot');
+        if (!slot || state.selectedProjectId === null) return;
+        const project = PROJECTS.find((p) => p.id === state.selectedProjectId);
+        if (!project) return;
+        slot.innerHTML = renderPreview(project.previewType, state.modalTab || project.defaultTab, true, state.lang);
+      }
+
+      function renderScenarioSimulation(project, lang) {
+        if (!project || !project.projections) return '';
+        const m = UI[lang].modal;
+        const activeKey = state.scenario || 'realista';
+        const scenarioData = project.projections[activeKey] || project.projections.realista;
+        const keys = ['conservador', 'realista', 'otimista'];
+
+        const buttonsHtml = keys
+          .map((key) => {
+            const isActive = key === activeKey;
+            return `
+              <button
+                type="button"
+                data-scenario="${key}"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  isActive ? 'bg-[#98E8C1] text-[#0B1410] shadow-sm' : 'text-zinc-400 hover:text-white'
+                }"
+              >
+                ${escapeHtml(m.scenarios[key])}
+              </button>
+            `;
+          })
+          .join('');
+
+        const cardsHtml = scenarioData.metrics[lang]
+          .map(
+            (item) => `
+              <div class="bg-[#15191A] border border-white/[0.08] rounded-xl p-4">
+                <div class="text-2xl md:text-3xl font-black text-[#98E8C1] tracking-tight mb-1">${escapeHtml(item.value)}</div>
+                <div class="text-xs md:text-sm font-bold text-white mb-0.5">${escapeHtml(item.label)}</div>
+                <div class="text-[11px] text-zinc-400 leading-snug">${escapeHtml(item.detail)}</div>
+              </div>
+            `
+          )
+          .join('');
+
+        return `
+          <div class="bg-[#0D1011] border border-[#98E8C1]/25 rounded-2xl p-4 md:p-6 mb-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <div class="text-xs md:text-sm font-bold text-white">${escapeHtml(m.simulationTitle)}</div>
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#98E8C1]/90 mt-0.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#98E8C1]"></span>
+                  <span>${escapeHtml(m.simulationBadge)}</span>
+                </div>
+              </div>
+              <div class="inline-flex items-center bg-[#15191A] p-1 rounded-xl border border-white/10 self-start sm:self-auto">
+                ${buttonsHtml}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3.5">
+              ${cardsHtml}
+            </div>
+
+            <p class="text-xs text-zinc-400 leading-relaxed border-t border-white/[0.07] pt-3">
+              <strong class="text-zinc-200">${lang === 'pt' ? 'Premissa do cenário:' : 'Scenario assumption:'}</strong>
+              ${escapeHtml(scenarioData.note[lang])}
+            </p>
+          </div>
+        `;
+      }
+
+      function renderModalSimulationOnly() {
+        const slot = document.getElementById('modal-simulation-slot');
+        if (!slot || state.selectedProjectId === null) return;
+        const project = PROJECTS.find((p) => p.id === state.selectedProjectId);
+        if (!project) return;
+        slot.innerHTML = renderScenarioSimulation(project, state.lang);
+      }
+
+      function openModal(projectId) {
+        const project = PROJECTS.find((p) => p.id === Number(projectId));
+        if (!project) return;
+
+        state.selectedProjectId = project.id;
+        state.modalTab = project.defaultTab;
+        state.scenario = 'realista';
+        state.copiedFlag = null;
+
+        const modal = document.getElementById('case-modal');
+        const dialog = document.getElementById('case-modal-dialog');
+        const headerInfo = document.getElementById('modal-header-info');
+        const body = document.getElementById('modal-body');
+        const lang = state.lang;
+        const m = UI[lang].modal;
+
+        headerInfo.innerHTML = `
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] md:text-xs font-bold mb-3 ${project.colorTheme} border">
+            ${ICONS[project.iconKey]('w-4 h-4')}
+            <span>${escapeHtml(project.category[lang])}</span>
+          </div>
+          <h2 class="text-2xl md:text-4xl font-bold text-white tracking-tight leading-tight">
+            ${escapeHtml(project.title[lang])}
+          </h2>
+        `;
+
+        const specsHtml = project.specs
+          ? `
+            <section>
+              <h3 class="flex items-center text-lg md:text-xl font-bold text-white mb-4">
+                <span class="mr-2.5 text-[#98E8C1] shrink-0">${ICONS.clipboardList('w-5 h-5')}</span>
+                ${escapeHtml(m.specsTitle)}
+              </h3>
+              <div class="md:pl-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${project.specs[lang]
+                  .map(
+                    (spec) => `
+                  <div class="bg-[#0D1011] border border-white/[0.08] rounded-xl p-4">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-[#98E8C1] mb-1">${escapeHtml(spec.label)}</span>
+                    <span class="text-sm font-medium text-zinc-200 leading-snug block">${escapeHtml(spec.value)}</span>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+            </section>
+          `
+          : '';
+
+        const resultsHtml = project.fullCase.results[lang]
+          .map(
+            (res) => `
+            <li class="flex items-start bg-[#0D1011] p-4 rounded-xl border border-white/[0.08] shadow-sm">
+              <span class="text-[#98E8C1] mr-3 md:mr-4 shrink-0 mt-0.5">${ICONS.checkCircle('w-5 h-5')}</span>
+              <span class="text-zinc-200 font-medium text-sm md:text-base justify-prose">${escapeHtml(res)}</span>
+            </li>
+          `
+          )
+          .join('');
+
+        const pillarsHtml = project.fullCase.pillars
+          ? `
+            <div class="md:ml-9 mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${project.fullCase.pillars[lang]
+                .map(
+                  (pillar, idx) => `
+                <div class="bg-[#0D1011] border border-white/[0.08] rounded-xl p-4">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-[#98E8C1] mb-1.5">0${idx + 1} • ${escapeHtml(pillar.title)}</div>
+                  <p class="text-xs md:text-sm text-zinc-300 leading-relaxed">${escapeHtml(pillar.desc)}</p>
+                </div>`
+                )
+                .join('')}
+            </div>
+          `
+          : '';
+
+        const clientQuoteHtml = project.fullCase.clientQuote
+          ? `
+            <div class="md:ml-9 mt-5 bg-[#0D1011] border border-[#98E8C1]/25 rounded-2xl p-5">
+              <p class="italic text-zinc-200 text-sm md:text-base leading-relaxed justify-prose mb-4">
+                "${escapeHtml(project.fullCase.clientQuote.text[lang])}"
+              </p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#15191A] border border-[#98E8C1]/40 overflow-hidden shrink-0 flex items-center justify-center">
+                  <img
+                    src="${escapeHtml(project.fullCase.clientQuote.photo)}"
+                    alt="${escapeHtml(project.fullCase.clientQuote.author)}"
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div style="display:none;" class="w-full h-full items-center justify-center font-black text-xs text-[#98E8C1]">
+                    ${escapeHtml(project.fullCase.clientQuote.initials)}
+                  </div>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-white leading-tight">${escapeHtml(project.fullCase.clientQuote.author)}</div>
+                  <div class="text-xs text-[#98E8C1]">${escapeHtml(project.fullCase.clientQuote.role[lang])}</div>
+                </div>
+              </div>
+            </div>
+          `
+          : '';
+
+        body.innerHTML = `
+          <section>
+            <h3 class="flex items-center text-lg md:text-xl font-bold text-white mb-4">
+              <span class="mr-2.5 text-[#98E8C1] shrink-0">${ICONS.layout('w-5 h-5')}</span>
+              ${escapeHtml(m.previewTitle)}
+            </h3>
+            <div id="modal-preview-slot" class="md:pl-8">
+              ${renderPreview(project.previewType, state.modalTab, true, lang)}
+            </div>
+          </section>
+
+          ${specsHtml}
+
+          <section>
+            <h3 class="flex items-center text-xl md:text-2xl font-bold text-white mb-4 md:mb-5">
+              <span class="mr-3 text-rose-400 shrink-0">${ICONS.target('w-6 h-6')}</span>
+              ${escapeHtml(m.problem)}
+            </h3>
+            <p class="md:pl-9 text-zinc-300 justify-prose">${escapeHtml(project.fullCase.context[lang])}</p>
+          </section>
+
+          <section>
+            <h3 class="flex items-center text-xl md:text-2xl font-bold text-white mb-4 md:mb-5">
+              <span class="mr-3 text-[#98E8C1] shrink-0">${ICONS.layers('w-6 h-6')}</span>
+              ${escapeHtml(m.solution)}
+            </h3>
+            <div class="md:ml-9 p-5 md:p-6 bg-[#0D1011] rounded-2xl border border-[#98E8C1]/25">
+              <p class="italic text-zinc-200 text-base md:text-lg leading-relaxed justify-prose">"${escapeHtml(project.fullCase.vision[lang])}"</p>
+            </div>
+            ${pillarsHtml}
+          </section>
+
+          <section>
+            <h3 class="flex items-center text-xl md:text-2xl font-bold text-white mb-4 md:mb-5">
+              <span class="mr-3 text-amber-400 shrink-0">${ICONS.compass('w-6 h-6')}</span>
+              ${escapeHtml(m.value)}
+            </h3>
+            <p class="md:pl-9 font-medium text-zinc-200 justify-prose">${escapeHtml(project.fullCase.consulting[lang])}</p>
+          </section>
+
+          <section>
+            <h3 class="flex items-center text-xl md:text-2xl font-bold text-white mb-4 md:mb-5">
+              <span class="mr-3 text-[#98E8C1] shrink-0">${ICONS.trendingUp('w-6 h-6')}</span>
+              ${escapeHtml(m.results)}
+            </h3>
+            <div id="modal-simulation-slot" class="md:pl-9">
+              ${renderScenarioSimulation(project, lang)}
+            </div>
+            <ul class="space-y-4 md:space-y-5 md:pl-9">${resultsHtml}</ul>
+            ${clientQuoteHtml}
+          </section>
+
+          <div class="pt-6 mt-8 border-t border-white/[0.08] pb-8 md:pb-0">
+            <button
+              type="button"
+              data-close-modal="true"
+              class="w-full px-6 py-4 bg-[#98E8C1] text-[#0B1410] font-bold rounded-2xl active:bg-[#82dcb0] md:hover:bg-[#aef2d0] transition-all mint-glow cursor-pointer"
+            >
+              ${escapeHtml(m.closeBtn)}
+            </button>
+          </div>
+        `;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (dialog) dialog.scrollTop = 0;
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('case-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        state.selectedProjectId = null;
+        if (!state.isMobileMenuOpen) {
+          document.body.style.overflow = 'unset';
+        }
+      }
+
+      function setMobileMenu(open) {
+        state.isMobileMenuOpen = open;
+        const drawer = document.getElementById('mobile-drawer');
+        const iconSlot = document.getElementById('mobile-menu-icon');
+        if (drawer) {
+          drawer.classList.toggle('hidden', !open);
+        }
+        if (iconSlot) {
+          iconSlot.innerHTML = open ? ICONS.x('w-5 h-5') : ICONS.menu('w-5 h-5');
+        }
+        document.body.style.overflow = open || state.selectedProjectId !== null ? 'hidden' : 'unset';
+      }
+
+      function copyDemoText(flagKey) {
+        const sample =
+          flagKey === 'playbook'
+            ? 'Olá! Passando para confirmar nosso horário amanhã e enviar o recibo para reembolso.'
+            : 'PAUTA PLANNING • 6 projetos bloqueados e 4 com +14 dias em aberto.';
+        const temp = document.createElement('textarea');
+        temp.value = sample;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          // Ignora falha silenciosamente em ambientes restritos
+        }
+        document.body.removeChild(temp);
+
+        state.copiedFlag = flagKey;
+        renderModalPreviewOnly();
+        setTimeout(() => {
+          state.copiedFlag = null;
+          renderModalPreviewOnly();
+        }, 1800);
+      }
+
+      function renderPage() {
+        const lang = state.lang;
+        const dict = UI[lang];
+
+        document.documentElement.lang = dict.htmlLang;
+        document.title = dict.pageTitle;
+
+        const setText = (id, text) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = text;
+        };
+
+        setText('nav-about', dict.nav.about);
+        setText('nav-solutions', dict.nav.solutions);
+        setText('nav-testimonials', dict.nav.testimonials);
+        setText('nav-contact', dict.nav.contact);
+        setText('mobile-nav-about', dict.nav.about);
+        setText('mobile-nav-solutions', dict.nav.solutions);
+        setText('mobile-nav-testimonials', dict.nav.testimonials);
+        setText('mobile-nav-contact', dict.nav.contact);
+        setText('lang-label-desktop', lang === 'pt' ? 'PT • EN' : 'EN • PT');
+
+        setText('hero-badge', dict.hero.badge);
+        setText('hero-title-1', dict.hero.title1);
+        setText('hero-title-2', dict.hero.title2);
+        setText('hero-sub-1', dict.hero.subtitle);
+        setText('hero-sub-highlight', dict.hero.subtitleHighlight);
+        setText('hero-sub-2', dict.hero.subtitleEnd);
+        setText('hero-btn-view', dict.hero.btnView);
+        setText('hero-btn-talk', dict.hero.btnTalk);
+        setText('hero-location', dict.hero.locationBadge);
+        setText('profile-role', dict.hero.profileRole);
+        setText('stat-1-label', dict.hero.stat1Label);
+        setText('stat-2-label', dict.hero.stat2Label);
+        setText('profile-focus', dict.hero.profileFocus);
+
+        setText('projects-eyebrow', dict.projects.eyebrow);
+        setText('projects-title', dict.projects.title);
+        setText('projects-subtitle', dict.projects.subtitle);
+
+        setText('testimonial-eyebrow', dict.testimonial.eyebrow);
+        setText('testimonial-title', dict.testimonial.title);
+        setText('testimonial-text', dict.testimonial.text);
+        setText('testimonial-role', dict.testimonial.role);
+        setText('testimonial-context', dict.testimonial.context);
+        setText('testimonial-case-btn', dict.testimonial.caseBtn);
+
+        setText('footer-title-1', dict.footer.title1);
+        setText('footer-title-2', dict.footer.title2);
+        setText('footer-subtitle', dict.footer.subtitle);
+        setText('footer-copy', dict.footer.copy);
+
+        renderProjectsGrid();
+
+        if (state.selectedProjectId !== null) {
+          openModal(state.selectedProjectId);
+        }
+      }
+
+      function initIcons() {
+        const setHtml = (id, html) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = html;
+        };
+        setHtml('brand-icon', ICONS.layers('w-5 h-5'));
+        setHtml('globe-icon-desktop', ICONS.globe('w-3.5 h-3.5'));
+        setHtml('mobile-menu-icon', ICONS.menu('w-5 h-5'));
+        setHtml('hero-arrow-icon', ICONS.arrowRight('w-4 h-4'));
+        setHtml('testimonial-arrow-icon', ICONS.arrowRight('w-3.5 h-3.5'));
+        setHtml('pin-icon', ICONS.mapPin('w-3.5 h-3.5'));
+        setHtml('mail-icon', ICONS.mail('w-5 h-5'));
+        setHtml('linkedin-icon', ICONS.user('w-5 h-5'));
+        setHtml('modal-close-icon', ICONS.x('w-5 h-5'));
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Eventos delegados
+      document.addEventListener('click', function (e) {
+        const scrollLink = e.target.closest('[data-scroll]');
+        if (scrollLink) {
+          e.preventDefault();
+          const targetId = scrollLink.getAttribute('data-scroll');
+          setMobileMenu(false);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const offset = 76;
+            const top = targetEl.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+          return;
+        }
+
+        if (e.target.closest('#lang-toggle-desktop') || e.target.closest('#lang-toggle-mobile')) {
+          state.lang = state.lang === 'pt' ? 'en' : 'pt';
+          renderPage();
+          return;
+        }
+
+        if (e.target.closest('#mobile-menu-btn')) {
+          setMobileMenu(!state.isMobileMenuOpen);
+          return;
+        }
+
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          closeModal();
+          return;
+        }
+
+        const tabBtn = e.target.closest('[data-preview-tab]');
+        if (tabBtn) {
+          e.stopPropagation();
+          state.modalTab = tabBtn.getAttribute('data-preview-tab');
+          renderModalPreviewOnly();
+          return;
+        }
+
+        const scenarioBtn = e.target.closest('[data-scenario]');
+        if (scenarioBtn) {
+          e.stopPropagation();
+          state.scenario = scenarioBtn.getAttribute('data-scenario');
+          renderModalSimulationOnly();
+          return;
+        }
+
+        const quizBtn = e.target.closest('[data-quiz-option]');
+        if (quizBtn) {
+          e.stopPropagation();
+          state.quizChoice = quizBtn.getAttribute('data-quiz-option');
+          renderModalPreviewOnly();
+          return;
+        }
+
+        const copyBtn = e.target.closest('[data-copy-demo]');
+        if (copyBtn) {
+          e.stopPropagation();
+          copyDemoText(copyBtn.getAttribute('data-copy-demo'));
+          return;
+        }
+
+        const card = e.target.closest('[data-open-project]');
+        if (card) {
+          openModal(card.getAttribute('data-open-project'));
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (state.selectedProjectId !== null) closeModal();
+          if (state.isMobileMenuOpen) setMobileMenu(false);
+        }
+        if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.hasAttribute('data-open-project')) {
+          e.preventDefault();
+          openModal(e.target.getAttribute('data-open-project'));
+        }
+      });
+
+      initIcons();
+      renderPage();
+    })();
+  </script>
+</body>
+</html>
