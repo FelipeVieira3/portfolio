@@ -1,3 +1,5 @@
+🌐 **Idioma:** Português (atual) | [English](./README.en.md)
+
 # Portfólio Executivo • Felipe Vieira
 
 Portfólio interativo focado em **Consultoria Operacional, Gestão de Produtos (PM/PO) e Implantação de Sistemas**, reunindo 6 estudos de caso construídos na prática para resolver gargalos reais de operação.
